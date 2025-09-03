@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - ArtText Studio</title>
+    <meta name="description" content="了解ArtText Studio的发展历程、技术特性和团队介绍。专业的双模式艺术字生成平台。">
+    
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link rel="stylesheet" href="assets/css/themes.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <style>
+        .about-page {
+            min-height: 100vh;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .about-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .about-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .about-header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .section {
+            margin-bottom: 4rem;
+        }
+        
+        .section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .feature-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .member-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .member-role {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .member-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+        
+        .back-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .about-header h1 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                padding: 2rem 1rem;
+            }
+            
+            .features-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .back-button {
+                position: static;
+                margin: 1rem;
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body data-theme="traditional">
+    <div class="about-page">
+        <a href="index.html" class="back-button">
+            <span>←</span>
+            <span>返回首页</span>
+        </a>
+
+        <header class="about-header">
+            <h1>ArtText Studio</h1>
+            <p class="subtitle">
+                专业的双模式在线艺术字生成平台，集传统艺术字与ASCII艺术于一体，
+                为创意工作者和技术开发者提供强大的文字艺术创作工具。
+            </p>
+        </header>
+
+        <div class="about-content">
+            <!-- 产品特性 -->
+            <section class="section">
+                <h2>产品特性</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">🎨</span>
+                        <h3 class="feature-title">传统艺术字模式</h3>
+                        <p class="feature-desc">
+                            支持书法、卡通、3D立体、霓虹四种经典风格，提供丰富的参数调节选项，
+                            让您轻松创作出专业级的艺术字作品。
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">🖥️</span>
+                        <h3 class="feature-title">ASCII艺术字模式</h3>
+                        <p class="feature-desc">
+                            创新的ASCII艺术字引擎，支持多种字体风格、图案库、自定义字符集，
+                            以及强大的图片转ASCII功能。
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">⚡</span>
+                        <h3 class="feature-title">双引擎架构</h3>
+                        <p class="feature-desc">
+                            TraditionalEngine和ASCIIEngine独立运行，实现快速的模式切换和高效的渲染性能，
+                            确保流畅的创作体验。
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">🎯</span>
+                        <h3 class="feature-title">智能化体验</h3>
+                        <p class="feature-desc">
+                            实时预览、智能参数调节、批量导出、历史记录管理，
+                            以及完善的快捷键系统，提升创作效率。
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">📱</span>
+                        <h3 class="feature-title">跨平台支持</h3>
+                        <p class="feature-desc">
+                            完全基于Web技术构建，支持桌面端、平板和移动端访问，
+                            随时随地进行艺术字创作。
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">🔄</span>
+                        <h3 class="feature-title">多格式导出</h3>
+                        <p class="feature-desc">
+                            传统模式支持PNG/SVG/GIF导出，ASCII模式额外支持TXT/HTML/Markdown格式，
+                            满足不同应用场景需求。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 数据统计 -->
+            <section class="section">
+                <h2>平台数据</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">8+</span>
+                        <span class="stat-label">艺术字风格</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">ASCII字体</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">预设图案</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">导出格式</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 技术架构 -->
+            <section class="section">
+                <h2>技术架构</h2>
+                <div class="feature-card">
+                    <h3 class="feature-title">前端技术栈</h3>
+                    <p class="feature-desc">
+                        <strong>核心技术：</strong>HTML5 Canvas、CSS3 Grid/Flexbox、原生JavaScript ES6+<br>
+                        <strong>架构模式：</strong>模块化设计、事件驱动、组件化开发<br>
+                        <strong>性能优化：</strong>Canvas缓存、分层渲染、防抖处理、懒加载<br>
+                        <strong>兼容性：</strong>支持现代浏览器，渐进式增强设计
+                    </p>
+                </div>
+                
+                <div class="features-grid" style="margin-top: 2rem;">
+                    <div class="feature-card">
+                        <span class="feature-icon">⚙️</span>
+                        <h3 class="feature-title">双引擎系统</h3>
+                        <p class="feature-desc">
+                            独立的TraditionalEngine和ASCIIEngine，各自负责对应模式的渲染逻辑，
+                            通过ModeManager实现无缝切换。
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">🧠</span>
+                        <h3 class="feature-title">状态管理</h3>
+                        <p class="feature-desc">
+                            基于EventBus的事件驱动架构，StateManager统一管理应用状态，
+                            确保数据一致性和组件间通信的高效性。
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <span class="feature-icon">🎨</span>
+                        <h3 class="feature-title">渲染引擎</h3>
+                        <p class="feature-desc">
+                            高性能的Canvas渲染引擎，支持实时预览、多层渲染、缓存优化，
+                            以及复杂的文字效果和ASCII字符映射算法。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 开发团队 -->
+            <section class="section">
+                <h2>开发团队</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">👨‍💻</div>
+                        <h3 class="member-name">产品架构师</h3>
+                        <p class="member-role">Product Architect</p>
+                        <p class="member-desc">
+                            负责产品整体架构设计和技术方案制定，
+                            拥有丰富的前端开发和产品设计经验。
+                        </p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">🎨</div>
+                        <h3 class="member-name">视觉设计师</h3>
+                        <p class="member-role">UI/UX Designer</p>
+                        <p class="member-desc">
+                            专注于用户体验设计和视觉效果优化，
+                            确保产品界面美观易用，交互流畅自然。
+                        </p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">⚡</div>
+                        <h3 class="member-name">引擎工程师</h3>
+                        <p class="member-role">Engine Developer</p>
+                        <p class="member-desc">
+                            专业的渲染引擎开发工程师，
+                            负责ASCII算法优化和Canvas性能调优。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 版本信息 -->
+            <section class="section">
+                <h2>版本信息</h2>
+                <div class="feature-card">
+                    <h3 class="feature-title">ArtText Studio v2.0</h3>
+                    <p class="feature-desc">
+                        <strong>发布日期：</strong>2024年12月<br>
+                        <strong>主要更新：</strong><br>
+                        • 全新的双模式架构设计<br>
+                        • ASCII艺术字引擎全面升级<br>
+                        • 图片转ASCII功能增强<br>
+                        • 响应式界面重新设计<br>
+                        • 性能优化和稳定性提升<br>
+                        • 新增多种导出格式支持
+                    </p>
+                </div>
+            </section>
+
+            <!-- 联系方式 -->
+            <section class="section">
+                <h2>联系我们</h2>
+                <div class="feature-card">
+                    <p class="feature-desc" style="text-align: center; font-size: 1.1rem;">
+                        如果您在使用过程中遇到问题，或有建议和意见，<br>
+                        欢迎通过以下方式联系我们：<br><br>
+                        
+                        📧 <strong>邮箱：</strong>support@arttext-studio.com<br>
+                        🌐 <strong>官网：</strong>https://www.arttext-studio.com<br>
+                        📱 <strong>微信：</strong>ArtTextStudio<br><br>
+                        
+                        我们会在24小时内回复您的询问！
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // 平滑滚动效果
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 统计数字动画
+        function animateNumbers() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const increment = target / 50;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(current) + (stat.textContent.includes('+') ? '+' : '');
+                }, 50);
+            });
+        }
+
+        // 页面加载完成后执行动画
+        window.addEventListener('load', () => {
+            setTimeout(animateNumbers, 500);
+        });
+
+        // 卡片悬停效果增强
+        document.querySelectorAll('.feature-card, .team-member').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+/*
+ * ArtText Studio - 公共样式系统
+ * 包含CSS重置、设计系统变量、双色彩主题支持
+ */
+
+/* ===== 设计系统变量 ===== */
+:root {
+    /* 传统模式 - 靛蓝配色系统 */
+    --traditional-primary: #4f46e5;
+    --traditional-primary-light: #6366f1;
+    --traditional-primary-dark: #3730a3;
+    --traditional-secondary: #f1f5f9;
+    --traditional-accent: #06b6d4;
+    --traditional-text-primary: #1e293b;
+    --traditional-text-secondary: #64748b;
+    --traditional-bg-primary: #ffffff;
+    --traditional-bg-secondary: #f8fafc;
+    --traditional-bg-tertiary: #e2e8f0;
+    --traditional-border: #d1d5db;
+    --traditional-border-light: #e5e7eb;
+    --traditional-shadow: rgba(79, 70, 229, 0.1);
+    --traditional-shadow-hover: rgba(79, 70, 229, 0.2);
+    
+    /* ASCII模式 - 终端绿配色系统 */
+    --ascii-primary: #00ff41;
+    --ascii-primary-light: #39ff74;
+    --ascii-primary-dark: #00cc34;
+    --ascii-secondary: #001100;
+    --ascii-accent: #00ccff;
+    --ascii-text-primary: #00ff41;
+    --ascii-text-secondary: #00cc34;
+    --ascii-bg-primary: #000000;
+    --ascii-bg-secondary: #001100;
+    --ascii-bg-tertiary: #003300;
+    --ascii-border: #00ff41;
+    --ascii-border-light: #00cc34;
+    --ascii-shadow: rgba(0, 255, 65, 0.1);
+    --ascii-shadow-hover: rgba(0, 255, 65, 0.2);
+    
+    /* 当前主题变量（默认传统模式） */
+    --primary: var(--traditional-primary);
+    --primary-light: var(--traditional-primary-light);
+    --primary-dark: var(--traditional-primary-dark);
+    --secondary: var(--traditional-secondary);
+    --accent: var(--traditional-accent);
+    --text-primary: var(--traditional-text-primary);
+    --text-secondary: var(--traditional-text-secondary);
+    --bg-primary: var(--traditional-bg-primary);
+    --bg-secondary: var(--traditional-bg-secondary);
+    --bg-tertiary: var(--traditional-bg-tertiary);
+    --border: var(--traditional-border);
+    --border-light: var(--traditional-border-light);
+    --shadow: var(--traditional-shadow);
+    --shadow-hover: var(--traditional-shadow-hover);
+    
+    /* 通用变量 */
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-sm: 4px;
+    --transition-fast: 0.15s ease-in-out;
+    --transition-normal: 0.3s ease-in-out;
+    --transition-slow: 0.5s ease-in-out;
+    
+    /* 字体 */
+    --font-mono: "SF Mono", "Monaco", "Inconsolata", "Roboto Mono", 
+                 "Fira Code", "Courier New", monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", 
+                 "Oxygen", "Ubuntu", "Cantarell", sans-serif;
+    
+    /* 间距系统 */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+    
+    /* 字体大小 */
+    --text-xs: 0.75rem;       /* 12px */
+    --text-sm: 0.875rem;      /* 14px */
+    --text-base: 1rem;        /* 16px */
+    --text-lg: 1.125rem;      /* 18px */
+    --text-xl: 1.25rem;       /* 20px */
+    --text-2xl: 1.5rem;       /* 24px */
+    --text-3xl: 1.875rem;     /* 30px */
+    --text-4xl: 2.25rem;      /* 36px */
+}
+
+/* ASCII模式主题切换 */
+[data-theme="ascii"] {
+    --primary: var(--ascii-primary);
+    --primary-light: var(--ascii-primary-light);
+    --primary-dark: var(--ascii-primary-dark);
+    --secondary: var(--ascii-secondary);
+    --accent: var(--ascii-accent);
+    --text-primary: var(--ascii-text-primary);
+    --text-secondary: var(--ascii-text-secondary);
+    --bg-primary: var(--ascii-bg-primary);
+    --bg-secondary: var(--ascii-bg-secondary);
+    --bg-tertiary: var(--ascii-bg-tertiary);
+    --border: var(--ascii-border);
+    --border-light: var(--ascii-border-light);
+    --shadow: var(--ascii-shadow);
+    --shadow-hover: var(--ascii-shadow-hover);
+}
+
+/* ===== CSS 重置 ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    line-height: 1.15;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: all var(--transition-normal);
+}
+
+/* ===== 基础元素样式 ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-primary);
+    transition: color var(--transition-normal);
+}
+
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+h5 { font-size: var(--text-lg); }
+h6 { font-size: var(--text-base); }
+
+p {
+    line-height: 1.6;
+    color: var(--text-secondary);
+    transition: color var(--transition-normal);
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--primary-light);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-family: inherit;
+}
+
+input, textarea, select {
+    font-family: inherit;
+    outline: none;
+}
+
+/* ===== 滚动条样式 ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: var(--border-radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* ===== 选择文本样式 ===== */
+::selection {
+    background-color: var(--primary);
+    color: var(--bg-primary);
+}
+
+::-moz-selection {
+    background-color: var(--primary);
+    color: var(--bg-primary);
+}
+
+/* ===== 工具类 ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.font-mono { font-family: var(--font-mono); }
+.font-sans { font-family: var(--font-sans); }
+
+.hidden { display: none !important; }
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.transition-theme {
+    transition: background-color var(--transition-normal),
+                color var(--transition-normal),
+                border-color var(--transition-normal),
+                box-shadow var(--transition-normal);
+}
+
+/* ===== 布局工具类 ===== */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.gap-xs { gap: var(--space-xs); }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+.gap-xl { gap: var(--space-xl); }
+
+/* ===== 间距工具类 ===== */
+.p-xs { padding: var(--space-xs); }
+.p-sm { padding: var(--space-sm); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+.p-xl { padding: var(--space-xl); }
+
+.px-xs { padding-left: var(--space-xs); padding-right: var(--space-xs); }
+.px-sm { padding-left: var(--space-sm); padding-right: var(--space-sm); }
+.px-md { padding-left: var(--space-md); padding-right: var(--space-md); }
+.px-lg { padding-left: var(--space-lg); padding-right: var(--space-lg); }
+.px-xl { padding-left: var(--space-xl); padding-right: var(--space-xl); }
+
+.py-xs { padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
+.py-sm { padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+.py-md { padding-top: var(--space-md); padding-bottom: var(--space-md); }
+.py-lg { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
+.py-xl { padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+
+.m-xs { margin: var(--space-xs); }
+.m-sm { margin: var(--space-sm); }
+.m-md { margin: var(--space-md); }
+.m-lg { margin: var(--space-lg); }
+.m-xl { margin: var(--space-xl); }
+
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-auto { margin-top: auto; margin-bottom: auto; }
+
+/* ===== 响应式断点 ===== */
+@media (min-width: 480px) {
+    .sm\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .sm\:flex-row { flex-direction: row; }
+}
+
+@media (min-width: 768px) {
+    .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .md\:flex-row { flex-direction: row; }
+    .md\:px-xl { padding-left: var(--space-xl); padding-right: var(--space-xl); }
+}
+
+@media (min-width: 1024px) {
+    .lg\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .lg\:px-2xl { padding-left: var(--space-2xl); padding-right: var(--space-2xl); }
+}
+
+/* ===== ASCII模式特殊效果 ===== */
+[data-theme="ascii"] {
+    text-shadow: 0 0 5px var(--primary);
+}
+
+[data-theme="ascii"] *::before {
+    box-shadow: inset 0 0 20px var(--shadow);
+}
+
+/* ===== 主题转换动画 ===== */
+.theme-transition * {
+    transition: background-color var(--transition-normal),
+                color var(--transition-normal),
+                border-color var(--transition-normal),
+                box-shadow var(--transition-normal) !important;
+}
+
+/* ===== 可访问性支持 ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (prefers-contrast: high) {
+    :root {
+        --border: #000000;
+        --text-secondary: var(--text-primary);
+    }
+}

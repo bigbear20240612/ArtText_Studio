@@ -1,0 +1,364 @@
+/**
+ * ArtText Studio 3.0 - 主题系统
+ * 五种引擎模式的动态主题切换
+ */
+
+/* ==========================
+   传统艺术字模式主题
+========================== */
+[data-engine="traditional"] {
+    --current-primary: var(--traditional-primary);
+    --current-secondary: var(--traditional-secondary);
+    --current-accent: var(--traditional-accent);
+    --current-background: var(--traditional-background);
+    --current-surface: var(--traditional-surface);
+    --current-border: var(--traditional-border);
+    --current-text-primary: var(--traditional-text-primary);
+    --current-text-secondary: var(--traditional-text-secondary);
+}
+
+[data-engine="traditional"] .navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+}
+
+[data-engine="traditional"] .nav-brand {
+    background: linear-gradient(135deg, var(--traditional-primary), var(--traditional-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-engine="traditional"] .workspace {
+    background: linear-gradient(135deg, var(--traditional-background) 0%, var(--traditional-surface) 100%);
+}
+
+/* ==========================
+   ASCII艺术字模式主题
+========================== */
+[data-engine="ascii"] {
+    --current-primary: var(--ascii-primary);
+    --current-secondary: var(--ascii-secondary);
+    --current-accent: var(--ascii-accent);
+    --current-background: var(--ascii-background);
+    --current-surface: var(--ascii-surface);
+    --current-border: var(--ascii-border);
+    --current-text-primary: var(--ascii-text-primary);
+    --current-text-secondary: var(--ascii-text-secondary);
+}
+
+[data-engine="ascii"] .navbar {
+    background: rgba(13, 17, 23, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom-color: var(--ascii-border);
+}
+
+[data-engine="ascii"] .nav-brand {
+    color: var(--ascii-primary);
+    text-shadow: 0 0 10px var(--ascii-primary)66;
+}
+
+[data-engine="ascii"] .workspace {
+    background: radial-gradient(circle at center, var(--ascii-surface) 0%, var(--ascii-background) 100%);
+}
+
+[data-engine="ascii"] .ascii-output {
+    background: var(--ascii-background);
+    color: var(--ascii-primary);
+    border-color: var(--ascii-border);
+    text-shadow: 0 0 5px var(--ascii-primary)33;
+    font-family: var(--font-mono);
+}
+
+/* ASCII模式特殊效果 */
+[data-engine="ascii"] .nav-item.active {
+    background: var(--ascii-primary);
+    box-shadow: 0 0 20px var(--ascii-primary)66;
+}
+
+[data-engine="ascii"] .btn-primary {
+    background: var(--ascii-primary);
+    box-shadow: 0 0 10px var(--ascii-primary)33;
+}
+
+[data-engine="ascii"] .btn-primary:hover {
+    box-shadow: 0 0 20px var(--ascii-primary)66;
+}
+
+/* ==========================
+   中文艺术字模式主题
+========================== */
+[data-engine="chinese"] {
+    --current-primary: var(--chinese-primary);
+    --current-secondary: var(--chinese-secondary);
+    --current-accent: var(--chinese-accent);
+    --current-background: var(--chinese-background);
+    --current-surface: var(--chinese-surface);
+    --current-border: var(--chinese-border);
+    --current-text-primary: var(--chinese-text-primary);
+    --current-text-secondary: var(--chinese-text-secondary);
+}
+
+[data-engine="chinese"] .navbar {
+    background: rgba(255, 248, 220, 0.95);
+    backdrop-filter: blur(20px);
+}
+
+[data-engine="chinese"] .nav-brand {
+    color: var(--chinese-primary);
+    font-family: var(--font-chinese);
+}
+
+[data-engine="chinese"] .workspace {
+    background: 
+        radial-gradient(circle at 20% 50%, var(--chinese-accent)0a 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--chinese-primary)0a 0%, transparent 50%),
+        linear-gradient(135deg, var(--chinese-background) 0%, var(--chinese-surface) 100%);
+}
+
+/* 中文模式特殊样式 */
+[data-engine="chinese"] .control-section h3,
+[data-engine="chinese"] .workspace-title h2 {
+    font-family: var(--font-chinese);
+}
+
+[data-engine="chinese"] input,
+[data-engine="chinese"] textarea,
+[data-engine="chinese"] select {
+    font-family: var(--font-chinese);
+}
+
+/* 水墨纸质效果 */
+[data-engine="chinese"] .preview-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 30% 40%, rgba(212, 184, 150, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(212, 184, 150, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ==========================
+   图片转ASCII模式主题
+========================== */
+[data-engine="imageascii"] {
+    --current-primary: var(--image-primary);
+    --current-secondary: var(--image-secondary);
+    --current-accent: var(--image-accent);
+    --current-background: var(--image-background);
+    --current-surface: var(--image-surface);
+    --current-border: var(--image-border);
+    --current-text-primary: var(--image-text-primary);
+    --current-text-secondary: var(--image-text-secondary);
+}
+
+[data-engine="imageascii"] .navbar {
+    background: rgba(250, 250, 250, 0.95);
+    backdrop-filter: blur(20px);
+}
+
+[data-engine="imageascii"] .nav-brand {
+    background: linear-gradient(135deg, var(--image-primary), var(--image-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-engine="imageascii"] .workspace {
+    background: 
+        radial-gradient(circle at 25% 25%, var(--image-accent)0a 0%, transparent 50%),
+        linear-gradient(135deg, var(--image-background) 0%, var(--image-surface) 100%);
+}
+
+/* 图像处理相关样式 */
+[data-engine="imageascii"] .upload-area {
+    background: linear-gradient(135deg, var(--image-surface), var(--image-background));
+    border-color: var(--image-border);
+}
+
+[data-engine="imageascii"] .upload-area:hover,
+[data-engine="imageascii"] .upload-area.drag-over {
+    border-color: var(--image-primary);
+    background: var(--image-primary)0a;
+    transform: scale(1.02);
+}
+
+/* ==========================
+   视频转ASCII模式主题
+========================== */
+[data-engine="videoascii"] {
+    --current-primary: var(--video-primary);
+    --current-secondary: var(--video-secondary);
+    --current-accent: var(--video-accent);
+    --current-background: var(--video-background);
+    --current-surface: var(--video-surface);
+    --current-border: var(--video-border);
+    --current-text-primary: var(--video-text-primary);
+    --current-text-secondary: var(--video-text-secondary);
+}
+
+[data-engine="videoascii"] .navbar {
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+}
+
+[data-engine="videoascii"] .nav-brand {
+    background: linear-gradient(135deg, var(--video-primary), var(--video-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-engine="videoascii"] .workspace {
+    background: 
+        radial-gradient(circle at 50% 50%, var(--video-surface) 0%, var(--video-background) 100%);
+}
+
+/* 视频处理特殊效果 */
+[data-engine="videoascii"] .btn-primary {
+    background: linear-gradient(135deg, var(--video-primary), var(--video-secondary));
+    border: none;
+}
+
+[data-engine="videoascii"] .btn-primary:hover {
+    background: linear-gradient(135deg, var(--video-secondary), var(--video-primary));
+    box-shadow: 0 5px 15px var(--video-primary)66;
+}
+
+[data-engine="videoascii"] .action-buttons {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+}
+
+/* 进度条样式 */
+[data-engine="videoascii"] .progress-bar-container {
+    background: var(--video-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: 8px;
+    margin: var(--space-4) 0;
+}
+
+[data-engine="videoascii"] .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--video-primary), var(--video-accent));
+    transition: width var(--transition-normal);
+    border-radius: var(--radius-lg);
+}
+
+/* ==========================
+   主题切换动画
+========================== */
+body {
+    transition: 
+        background-color 300ms ease,
+        color 300ms ease;
+}
+
+.navbar,
+.sidebar,
+.workspace,
+.engine-controls,
+.btn,
+.upload-area,
+.ascii-output {
+    transition: 
+        background-color 300ms ease,
+        color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+}
+
+/* ==========================
+   深色模式增强
+========================== */
+@media (prefers-color-scheme: dark) {
+    [data-engine="traditional"] {
+        --traditional-background: #0f172a;
+        --traditional-surface: #1e293b;
+        --traditional-border: #334155;
+        --traditional-text-primary: #f1f5f9;
+        --traditional-text-secondary: #cbd5e1;
+    }
+    
+    [data-engine="imageascii"] {
+        --image-background: #18181b;
+        --image-surface: #27272a;
+        --image-border: #3f3f46;
+        --image-text-primary: #fafafa;
+        --image-text-secondary: #a1a1aa;
+    }
+}
+
+/* ==========================
+   高对比度模式
+========================== */
+@media (prefers-contrast: high) {
+    :root {
+        --current-border: currentColor;
+    }
+    
+    .btn {
+        border-width: 2px;
+    }
+    
+    .nav-item {
+        border: 1px solid transparent;
+    }
+    
+    .nav-item:focus {
+        border-color: currentColor;
+    }
+}
+
+/* ==========================
+   减少动画模式
+========================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================
+   打印样式
+========================== */
+@media print {
+    .navbar,
+    .sidebar,
+    .workspace-header,
+    .nav-actions,
+    .workspace-actions {
+        display: none;
+    }
+    
+    .main-container {
+        margin-top: 0;
+    }
+    
+    .workspace {
+        height: auto;
+    }
+    
+    .preview-area {
+        position: static;
+        height: auto;
+    }
+    
+    .engine-preview {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        padding: 0;
+    }
+}

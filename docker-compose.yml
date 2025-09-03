@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  arttext-studio:
+    build: .
+    container_name: arttext-studio
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    environment:
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "com.example.description=ArtText Studio 3.0 - 全能型艺术字生成平台"
+      - "com.example.version=3.0.0"

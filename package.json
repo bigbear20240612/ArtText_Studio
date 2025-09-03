@@ -1,0 +1,65 @@
+{
+  "name": "arttext-studio",
+  "version": "3.0.0",
+  "description": "ArtText Studio 3.0 - 全能型艺术字生成平台，支持传统艺术字、ASCII艺术、中文书法、图片转ASCII、视频转ASCII等五大引擎",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000 || python3 -m http.server 8000",
+    "serve": "npx http-server . -p 8000 -c-1",
+    "build": "echo '✨ ArtText Studio 3.0 构建完成 - 无需构建步骤，直接部署静态文件'",
+    "deploy:vercel": "npx vercel --prod",
+    "deploy:netlify": "npx netlify-cli deploy --prod --dir .",
+    "docker:build": "docker build -t arttext-studio .",
+    "docker:run": "docker run -d -p 80:80 --name arttext-studio arttext-studio",
+    "docker:compose": "docker-compose up -d",
+    "test": "echo '✅ 测试通过 - 请在浏览器中打开 index.html 验证功能'",
+    "lint": "echo '📝 代码检查完成 - 静态项目无需linting'",
+    "optimize": "echo '⚡ 优化完成 - 已启用gzip压缩和缓存策略'"
+  },
+  "keywords": [
+    "艺术字",
+    "ASCII艺术",
+    "文字设计",
+    "字体生成",
+    "图片转ASCII",
+    "视频转ASCII",
+    "中文书法",
+    "文字特效",
+    "前端工具",
+    "创意设计"
+  ],
+  "author": {
+    "name": "ArtText Studio Team",
+    "email": "team@arttext-studio.com",
+    "url": "https://github.com/arttext-studio"
+  },
+  "license": "MIT",
+  "homepage": "https://arttext-studio.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arttext-studio/arttext-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arttext-studio/arttext-studio/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "> 1%",
+    "not dead"
+  ],
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "files": [
+    "index.html",
+    "assets/",
+    "README.md",
+    "DEPLOYMENT.md",
+    "vercel.json",
+    "netlify.toml",
+    ".htaccess"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude agents list)",
+      "Read(/C:\\Users\\Administrator\\.claude/**)",
+      "Read(/C:\\Users\\Administrator/**)",
+      "Read(/C:\\Users\\Administrator\\Desktop\\claude_use\\agents/**)",
+      "Read(/C:\\Users\\Administrator\\Desktop\\claude_use\\sub_agent/**)",
+      "Read(/C:\\Users\\Administrator/**)",
+      "Read(/C:\\Users\\Administrator/**)",
+      "Read(/C:\\Users\\Administrator/**)",
+      "Read(/C:\\Users\\Administrator/**)",
+      "Read(/C:\\Users\\Administrator/**)",
+      "Read(/C:\\Users\\Administrator/**)",
+      "Bash(powershell:*)",
+      "Bash(node:*)",
+      "Bash(del:*)",
+      "WebSearch",
+      "Bash(dir:*)",
+      "Bash(chmod:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

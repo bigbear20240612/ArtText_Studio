@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用帮助 - ArtText Studio</title>
+    <meta name="description" content="ArtText Studio使用帮助文档，包含详细的操作指南、功能介绍和常见问题解答。">
+    
+    <link rel="stylesheet" href="assets/css/common.css">
+    <link rel="stylesheet" href="assets/css/themes.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    
+    <style>
+        .help-page {
+            min-height: 100vh;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .help-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .help-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .help-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            padding: 3rem 2rem;
+        }
+        
+        .help-sidebar {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 2rem;
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .help-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .help-nav-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .help-nav li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .help-nav a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .help-nav a:hover,
+        .help-nav a.active {
+            background: var(--primary-light);
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+        
+        .help-content {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 3rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .help-section {
+            margin-bottom: 3rem;
+        }
+        
+        .help-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        
+        .help-section h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--text-primary);
+        }
+        
+        .help-section h4 {
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .help-section p {
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        .help-section ul,
+        .help-section ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .help-section li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        .feature-highlight {
+            background: var(--bg-primary);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .feature-highlight h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding: 0;
+        }
+        
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1rem 1rem 3rem;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        
+        .step-list li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            background: var(--primary-color);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .shortcut-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        
+        .shortcut-table th,
+        .shortcut-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .shortcut-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .shortcut-table td:first-child {
+            font-family: 'Courier New', monospace;
+            background: var(--bg-primary);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+        
+        .back-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .demo-preview {
+            background: var(--bg-primary);
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            font-family: monospace;
+            font-size: 1.2rem;
+            line-height: 1.4;
+            color: var(--text-secondary);
+        }
+        
+        .ascii-example {
+            background: #0f1419;
+            color: #00ff41;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+            white-space: pre;
+            font-size: 0.9rem;
+            line-height: 1.2;
+        }
+        
+        .faq-item {
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: var(--primary-light);
+        }
+        
+        .faq-answer {
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: none;
+        }
+        
+        .faq-toggle {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        @media (max-width: 1024px) {
+            .help-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .help-sidebar {
+                position: static;
+                order: 1;
+            }
+            
+            .help-content {
+                order: 2;
+                padding: 2rem;
+            }
+            
+            .back-button {
+                position: static;
+                margin: 1rem;
+                align-self: flex-start;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .help-header h1 {
+                font-size: 2rem;
+            }
+            
+            .help-container {
+                padding: 2rem 1rem;
+            }
+            
+            .help-content {
+                padding: 1.5rem;
+            }
+            
+            .shortcut-table {
+                font-size: 0.9rem;
+            }
+            
+            .ascii-example {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="traditional">
+    <div class="help-page">
+        <a href="index.html" class="back-button">
+            <span>←</span>
+            <span>返回首页</span>
+        </a>
+
+        <header class="help-header">
+            <h1>使用帮助</h1>
+            <p>快速掌握ArtText Studio的所有功能</p>
+        </header>
+
+        <div class="help-container">
+            <nav class="help-sidebar">
+                <h3 class="help-nav-title">帮助导航</h3>
+                <ul class="help-nav">
+                    <li><a href="#getting-started" class="active">快速入门</a></li>
+                    <li><a href="#traditional-mode">传统艺术字</a></li>
+                    <li><a href="#ascii-mode">ASCII艺术字</a></li>
+                    <li><a href="#export-guide">导出指南</a></li>
+                    <li><a href="#shortcuts">快捷键</a></li>
+                    <li><a href="#tips">使用技巧</a></li>
+                    <li><a href="#faq">常见问题</a></li>
+                </ul>
+            </nav>
+
+            <main class="help-content">
+                <!-- 快速入门 -->
+                <section id="getting-started" class="help-section">
+                    <h2>快速入门</h2>
+                    <p>
+                        欢迎使用ArtText Studio！这是一个功能强大的双模式艺术字生成平台，
+                        支持传统艺术字和ASCII艺术字两种创作模式。
+                    </p>
+
+                    <h3>首次使用</h3>
+                    <ol class="step-list">
+                        <li>
+                            <strong>选择模式：</strong>点击顶部的模式切换按钮，选择"传统模式"或"ASCII模式"。
+                            您也可以使用Tab键快速切换。
+                        </li>
+                        <li>
+                            <strong>输入文字：</strong>在左侧面板的文字输入框中输入要生成艺术字的内容。
+                            传统模式支持1-50个字符，ASCII模式支持更长的文本。
+                        </li>
+                        <li>
+                            <strong>调整样式：</strong>根据所选模式，调整相应的风格、颜色、字体等参数。
+                        </li>
+                        <li>
+                            <strong>实时预览：</strong>中央区域会实时显示效果预览，您可以随时调整。
+                        </li>
+                        <li>
+                            <strong>导出作品：</strong>满意后点击右侧面板的"导出作品"按钮，选择格式并保存。
+                        </li>
+                    </ol>
+
+                    <div class="feature-highlight">
+                        <h4>💡 小贴士</h4>
+                        <p>
+                            首次使用建议先在传统模式下尝试简单的文字生成，熟悉基本操作后再探索ASCII模式的高级功能。
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 传统艺术字模式 -->
+                <section id="traditional-mode" class="help-section">
+                    <h2>传统艺术字模式</h2>
+                    <p>
+                        传统艺术字模式提供了四种经典的艺术字风格，适合制作海报、广告、社交媒体图片等。
+                    </p>
+
+                    <h3>艺术风格</h3>
+                    <ul>
+                        <li><strong>书法风格：</strong>模拟传统毛笔书法效果，适合中国风设计</li>
+                        <li><strong>卡通风格：</strong>圆润可爱的字体效果，适合儿童相关内容</li>
+                        <li><strong>3D立体：</strong>立体感强烈的效果，适合现代设计风格</li>
+                        <li><strong>霓虹效果：</strong>发光的霓虹灯效果，适合夜店、科技风格</li>
+                    </ul>
+
+                    <h3>参数调节</h3>
+                    <h4>颜色设置</h4>
+                    <ul>
+                        <li><strong>文字颜色：</strong>主要文字的填充颜色</li>
+                        <li><strong>背景颜色：</strong>画布背景色</li>
+                        <li><strong>阴影颜色：</strong>文字阴影的颜色</li>
+                    </ul>
+
+                    <h4>效果参数</h4>
+                    <ul>
+                        <li><strong>字体大小：</strong>24px-120px可调节</li>
+                        <li><strong>阴影模糊：</strong>控制阴影的模糊程度</li>
+                        <li><strong>边框宽度：</strong>文字描边的粗细</li>
+                    </ul>
+
+                    <div class="feature-highlight">
+                        <h4>🎨 设计建议</h4>
+                        <p>
+                            • 书法风格建议使用深色文字配浅色背景<br>
+                            • 霓虹效果在深色背景下效果最佳<br>
+                            • 3D效果适当增加阴影模糊可增强立体感
+                        </p>
+                    </div>
+                </section>
+
+                <!-- ASCII艺术字模式 -->
+                <section id="ascii-mode" class="help-section">
+                    <h2>ASCII艺术字模式</h2>
+                    <p>
+                        ASCII艺术字模式是ArtText Studio的创新功能，提供专业级的ASCII艺术创作工具。
+                    </p>
+
+                    <h3>ASCII字体</h3>
+                    <ul>
+                        <li><strong>Block字体：</strong>使用█▄▀等块状字符创建厚重的效果</li>
+                        <li><strong>Slant字体：</strong>使用/\|-等线条字符创建倾斜效果</li>
+                        <li><strong>Fancy字体：</strong>使用装饰性Unicode字符创建精美效果</li>
+                        <li><strong>Dotted字体：</strong>使用点状字符创建细腻的效果</li>
+                        <li><strong>Double字体：</strong>使用双线字符创建边框效果</li>
+                    </ul>
+
+                    <div class="ascii-example">███╗   ██╗██╗ ██████╗███████╗
+████╗  ██║██║██╔════╝██╔════╝
+██╔██╗ ██║██║██║     █████╗  
+██║╚██╗██║██║██║     ██╔══╝  
+██║ ╚████║██║╚██████╗███████╗
+╚═╝  ╚═══╝╚═╝ ╚═════╝╚══════╝</div>
+
+                    <h3>图案库</h3>
+                    <p>内置丰富的ASCII图案库，分为四个类别：</p>
+                    <ul>
+                        <li><strong>动物类：</strong>猫、狗、鸟类等可爱动物图案</li>
+                        <li><strong>几何类：</strong>三角形、圆形、菱形等几何图形</li>
+                        <li><strong>符号类：</strong>箭头、星形、心形等常用符号</li>
+                        <li><strong>技术类：</strong>齿轮、代码符号、终端图标等</li>
+                    </ul>
+
+                    <h3>图片转ASCII</h3>
+                    <ol class="step-list">
+                        <li>点击或拖拽图片到导入区域</li>
+                        <li>调整输出宽度（字符数量）</li>
+                        <li>设置对比度参数</li>
+                        <li>选择转换使用的字符集</li>
+                        <li>点击"转换为ASCII"按钮</li>
+                    </ol>
+
+                    <h3>字符集选择</h3>
+                    <ul>
+                        <li><strong>标准字符集：</strong>*#@-. 适合一般文本</li>
+                        <li><strong>密集字符集：</strong>█▓▒░ 适合图像转换</li>
+                        <li><strong>稀疏字符集：</strong>.:' 适合简约风格</li>
+                        <li><strong>自定义字符集：</strong>可输入任意字符组合</li>
+                    </ul>
+
+                    <h3>代码预览</h3>
+                    <p>
+                        ASCII模式提供多种编程语言的代码预览格式，包括HTML、CSS、JavaScript、Python等。
+                        使用Ctrl+/快捷键可以快速切换标准预览和代码预览。
+                    </p>
+
+                    <div class="feature-highlight">
+                        <h4>💻 开发者专用</h4>
+                        <p>
+                            代码预览功能特别适合程序员在代码注释、README文档、终端输出中使用ASCII艺术。
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 导出指南 -->
+                <section id="export-guide" class="help-section">
+                    <h2>导出指南</h2>
+                    <p>
+                        ArtText Studio支持多种导出格式，满足不同使用场景的需求。
+                    </p>
+
+                    <h3>传统模式导出</h3>
+                    <ul>
+                        <li><strong>PNG格式：</strong>高质量位图，适合网页、社交媒体使用</li>
+                        <li><strong>SVG格式：</strong>矢量图形，可无损缩放，适合印刷品</li>
+                        <li><strong>GIF格式：</strong>支持动画效果（未来版本）</li>
+                    </ul>
+
+                    <h4>尺寸选择</h4>
+                    <ul>
+                        <li><strong>标准：</strong>800×400px，适合网页使用</li>
+                        <li><strong>高清：</strong>1200×600px，适合高质量显示</li>
+                        <li><strong>超清：</strong>1920×1080px，适合大尺寸显示</li>
+                        <li><strong>自定义：</strong>可设置任意尺寸</li>
+                    </ul>
+
+                    <h3>ASCII模式导出</h3>
+                    <ul>
+                        <li><strong>TXT格式：</strong>纯文本文件，最通用</li>
+                        <li><strong>HTML格式：</strong>带样式的HTML文件</li>
+                        <li><strong>Markdown格式：</strong>代码块格式，适合文档</li>
+                        <li><strong>PNG格式：</strong>渲染为图片格式</li>
+                    </ul>
+
+                    <div class="feature-highlight">
+                        <h4>📁 文件管理</h4>
+                        <p>
+                            导出的文件会自动使用输入文字作为文件名前缀，并添加时间戳避免重复。
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 快捷键 -->
+                <section id="shortcuts" class="help-section">
+                    <h2>快捷键</h2>
+                    <p>熟练使用快捷键可以大大提高创作效率。</p>
+
+                    <table class="shortcut-table">
+                        <thead>
+                            <tr>
+                                <th>快捷键</th>
+                                <th>功能</th>
+                                <th>适用模式</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tab</td>
+                                <td>模式切换</td>
+                                <td>全部</td>
+                            </tr>
+                            <tr>
+                                <td>Ctrl + S</td>
+                                <td>保存作品到历史</td>
+                                <td>全部</td>
+                            </tr>
+                            <tr>
+                                <td>Ctrl + E</td>
+                                <td>快速导出</td>
+                                <td>全部</td>
+                            </tr>
+                            <tr>
+                                <td>Ctrl + Z</td>
+                                <td>撤销操作</td>
+                                <td>全部</td>
+                            </tr>
+                            <tr>
+                                <td>Ctrl + Y</td>
+                                <td>重做操作</td>
+                                <td>全部</td>
+                            </tr>
+                            <tr>
+                                <td>Ctrl + /</td>
+                                <td>切换代码预览</td>
+                                <td>ASCII模式</td>
+                            </tr>
+                            <tr>
+                                <td>Ctrl + +</td>
+                                <td>放大预览</td>
+                                <td>全部</td>
+                            </tr>
+                            <tr>
+                                <td>Ctrl + -</td>
+                                <td>缩小预览</td>
+                                <td>全部</td>
+                            </tr>
+                            <tr>
+                                <td>Ctrl + 0</td>
+                                <td>重置缩放</td>
+                                <td>全部</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- 使用技巧 -->
+                <section id="tips" class="help-section">
+                    <h2>使用技巧</h2>
+                    
+                    <h3>传统模式技巧</h3>
+                    <ul>
+                        <li>短文本效果通常比长文本更好</li>
+                        <li>中文字符在书法风格下效果最佳</li>
+                        <li>霓虹效果建议使用鲜艳的颜色</li>
+                        <li>3D效果适当增加阴影偏移</li>
+                    </ul>
+
+                    <h3>ASCII模式技巧</h3>
+                    <ul>
+                        <li>英文字符比中文字符渲染效果更好</li>
+                        <li>Block字体适合短标题，Slant字体适合装饰</li>
+                        <li>图片转ASCII时，简单图像效果更佳</li>
+                        <li>自定义字符集可以创造独特效果</li>
+                    </ul>
+
+                    <h3>性能优化建议</h3>
+                    <ul>
+                        <li>避免输入过长的文本</li>
+                        <li>图片转ASCII时适当降低输出宽度</li>
+                        <li>关闭不必要的实时预览</li>
+                    </ul>
+
+                    <div class="feature-highlight">
+                        <h4>🎯 创作建议</h4>
+                        <p>
+                            建议在创作前先明确使用场景，选择合适的模式和风格。
+                            传统模式适合视觉冲击力强的场景，ASCII模式适合程序员和极客文化。
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 常见问题 -->
+                <section id="faq" class="help-section">
+                    <h2>常见问题</h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            为什么切换模式后我的文字内容消失了？
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            文字内容不会消失，只是不同模式的输入框是独立的。您输入的内容会保存在对应的模式中，切换回来时会自动恢复。
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            为什么ASCII模式下字体显示不正确？
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            ASCII字体需要等宽字体才能正确显示。请确保您的浏览器支持等宽字体，或者尝试刷新页面重新加载字体文件。
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            如何保存我的作品设置？
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            使用Ctrl+S快捷键或点击历史记录按钮可以将当前作品保存到本地历史记录中。您的设置会自动保存在浏览器本地存储中。
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            支持哪些图片格式转ASCII？
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            目前支持JPG和PNG格式。建议使用对比度较高、细节不太复杂的图片，这样转换效果会更好。
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            导出的文件过大怎么办？
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            可以尝试降低导出分辨率，或选择SVG格式（传统模式）和TXT格式（ASCII模式），这些格式通常文件更小。
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            在移动设备上使用有什么注意事项？
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            移动设备上建议使用较小的文字内容和较低的导出分辨率，以获得更好的性能。某些复杂效果可能在移动设备上显示效果略有差异。
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // 导航高亮
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('.help-section');
+            const navLinks = document.querySelectorAll('.help-nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('.help-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // FAQ折叠展开
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const faqItem = this.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+
+        // 监听滚动更新导航
+        window.addEventListener('scroll', updateActiveNav);
+        
+        // 页面加载后更新导航
+        window.addEventListener('load', updateActiveNav);
+    </script>
+</body>
+</html>

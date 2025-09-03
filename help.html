@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ArtText Studio使用帮助 - 详细的使用指南和常见问题解答">
+    <title>使用帮助 - ArtText Studio</title>
+    
+    <!-- 样式文件 -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/help.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366F1'/><text x='50' y='65' font-size='60' fill='white' text-anchor='middle' font-family='serif' font-weight='bold'>A</text></svg>">
+</head>
+<body>
+    <div class="app">
+        <!-- 头部导航栏 -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">A</div>
+                        ArtText Studio
+                    </a>
+                    <nav class="header-nav">
+                        <a href="index.html" class="nav-link">首页</a>
+                        <a href="about.html" class="nav-link">关于</a>
+                        <a href="help.html" class="nav-link active">帮助</a>
+                    </nav>
+                </div>
+                <div class="header-right">
+                    <a href="index.html" class="btn btn-primary btn-sm">
+                        <span>🎨</span>
+                        开始创作
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main class="help-main">
+            <div class="container">
+                <div class="help-layout">
+                    <!-- 侧边栏目录 -->
+                    <aside class="help-sidebar">
+                        <div class="help-nav">
+                            <h3 class="help-nav-title">帮助目录</h3>
+                            <ul class="help-nav-list">
+                                <li><a href="#getting-started" class="help-nav-link active">快速入门</a></li>
+                                <li><a href="#interface-guide" class="help-nav-link">界面介绍</a></li>
+                                <li><a href="#text-input" class="help-nav-link">文字输入</a></li>
+                                <li><a href="#style-selection" class="help-nav-link">风格选择</a></li>
+                                <li><a href="#parameter-control" class="help-nav-link">参数调节</a></li>
+                                <li><a href="#export-download" class="help-nav-link">导出下载</a></li>
+                                <li><a href="#history-favorites" class="help-nav-link">历史收藏</a></li>
+                                <li><a href="#shortcuts" class="help-nav-link">快捷键</a></li>
+                                <li><a href="#faq" class="help-nav-link">常见问题</a></li>
+                                <li><a href="#troubleshooting" class="help-nav-link">故障排除</a></li>
+                            </ul>
+                        </div>
+                    </aside>
+
+                    <!-- 主要内容 -->
+                    <div class="help-content">
+                        <!-- 快速入门 -->
+                        <section id="getting-started" class="help-section">
+                            <h2 class="help-section-title">🚀 快速入门</h2>
+                            <div class="help-content-block">
+                                <p>欢迎使用 ArtText Studio！只需三个步骤，就能创造出专业的艺术字效果：</p>
+                                
+                                <div class="steps-container">
+                                    <div class="step-item">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h3>输入文字</h3>
+                                            <p>在页面顶部的文字输入框中输入您想要制作的文字内容（1-50个字符）。</p>
+                                        </div>
+                                    </div>
+                                    <div class="step-item">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h3>选择风格</h3>
+                                            <p>从左侧面板选择您喜欢的艺术字风格：书法、卡通、3D、霓虹四种风格任您选择。</p>
+                                        </div>
+                                    </div>
+                                    <div class="step-item">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <h3>导出作品</h3>
+                                            <p>调整参数后，点击右侧的"导出下载"按钮，选择格式（PNG/GIF/SVG）即可保存作品。</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tip-box">
+                                    <h4>💡 小贴士</h4>
+                                    <p>预览区域支持缩放和拖拽，双击可重置视图。所有参数调整都会实时显示效果。</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 界面介绍 -->
+                        <section id="interface-guide" class="help-section">
+                            <h2 class="help-section-title">🖥️ 界面介绍</h2>
+                            <div class="help-content-block">
+                                <p>ArtText Studio 采用直观的三栏式布局，让您能够高效地进行艺术字创作：</p>
+                                
+                                <div class="interface-layout">
+                                    <div class="layout-item">
+                                        <h3>📝 顶部 - 文字输入区</h3>
+                                        <ul>
+                                            <li>文字输入框：输入要制作的文字内容</li>
+                                            <li>字符计数器：显示当前字符数和限制</li>
+                                            <li>实时验证：超长提示和格式检查</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="layout-item">
+                                        <h3>🎨 左侧 - 工具面板</h3>
+                                        <ul>
+                                            <li>风格选择：四种艺术字风格供您选择</li>
+                                            <li>基础参数：文字颜色、大小、背景设置</li>
+                                            <li>风格参数：每种风格的专属参数调节</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="layout-item">
+                                        <h3>🖼️ 中央 - 预览区域</h3>
+                                        <ul>
+                                            <li>实时预览：所见即所得的效果显示</li>
+                                            <li>缩放控制：放大缩小查看细节</li>
+                                            <li>拖拽移动：调整预览位置</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="layout-item">
+                                        <h3>⚡ 右侧 - 功能面板</h3>
+                                        <ul>
+                                            <li>导出设置：格式、质量、尺寸选择</li>
+                                            <li>历史记录：自动保存的创作历史</li>
+                                            <li>我的收藏：收藏喜爱的作品配置</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 文字输入 -->
+                        <section id="text-input" class="help-section">
+                            <h2 class="help-section-title">✏️ 文字输入</h2>
+                            <div class="help-content-block">
+                                <h3>输入规则</h3>
+                                <ul>
+                                    <li><strong>字符限制：</strong>1-50 个字符（中英文、数字、符号均可）</li>
+                                    <li><strong>实时计数：</strong>右下角显示当前字符数量</li>
+                                    <li><strong>自动保存：</strong>输入内容会自动保存到历史记录</li>
+                                    <li><strong>快速清空：</strong>按 ESC 键可快速清空输入</li>
+                                </ul>
+
+                                <h3>支持的内容</h3>
+                                <div class="feature-grid">
+                                    <div class="feature-item">
+                                        <h4>🔤 中英文混合</h4>
+                                        <p>支持中文、英文字母的混合输入，自动适配字体显示。</p>
+                                    </div>
+                                    <div class="feature-item">
+                                        <h4>🔢 数字符号</h4>
+                                        <p>支持数字、标点符号、特殊字符的艺术字制作。</p>
+                                    </div>
+                                    <div class="feature-item">
+                                        <h4>📱 表情符号</h4>
+                                        <p>支持 Emoji 表情符号，为作品增添趣味性。</p>
+                                    </div>
+                                    <div class="feature-item">
+                                        <h4>📋 粘贴支持</h4>
+                                        <p>可直接粘贴文本内容，超长内容会自动截断。</p>
+                                    </div>
+                                </div>
+
+                                <div class="warning-box">
+                                    <h4>⚠️ 注意事项</h4>
+                                    <p>为确保最佳渲染效果，建议文字长度控制在20字符以内。过长的文字可能影响显示效果。</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 风格选择 -->
+                        <section id="style-selection" class="help-section">
+                            <h2 class="help-section-title">🎨 风格选择</h2>
+                            <div class="help-content-block">
+                                <p>ArtText Studio 提供四种精心设计的艺术字风格，每种风格都有其独特的视觉效果和适用场景：</p>
+
+                                <div class="style-showcase">
+                                    <div class="style-card">
+                                        <div class="style-preview" style="font-family: '楷体', serif; color: #8B4513; font-weight: bold; font-size: 2rem;">书法</div>
+                                        <h3>书法风格</h3>
+                                        <p>传统毛笔字效果，适合中式设计、文化主题、传统节庆等场合。</p>
+                                        <div class="style-params">
+                                            <strong>可调参数：</strong>笔画粗细、墨水效果、纹理强度
+                                        </div>
+                                    </div>
+
+                                    <div class="style-card">
+                                        <div class="style-preview" style="font-family: 'Comic Sans MS', cursive; color: #FF6B6B; font-weight: bold; font-size: 2rem;">卡通</div>
+                                        <h3>卡通风格</h3>
+                                        <p>可爱活泼的字体效果，适合儿童内容、轻松场合、趣味设计。</p>
+                                        <div class="style-params">
+                                            <strong>可调参数：</strong>描边宽度、描边颜色、亮度调节
+                                        </div>
+                                    </div>
+
+                                    <div class="style-card">
+                                        <div class="style-preview" style="font-weight: bold; color: #4ECDC4; text-shadow: 3px 3px 6px rgba(0,0,0,0.3); font-size: 2rem;">立体</div>
+                                        <h3>3D立体</h3>
+                                        <p>立体阴影效果，增强视觉冲击力，适合现代设计、科技主题。</p>
+                                        <div class="style-params">
+                                            <strong>可调参数：</strong>3D深度、阴影颜色、立体角度
+                                        </div>
+                                    </div>
+
+                                    <div class="style-card">
+                                        <div class="style-preview" style="font-weight: bold; color: #00FFFF; text-shadow: 0 0 15px #00FFFF; font-size: 2rem;">霓虹</div>
+                                        <h3>霓虹效果</h3>
+                                        <p>发光霓虹管效果，营造夜店氛围，适合炫酷设计、夜生活主题。</p>
+                                        <div class="style-params">
+                                            <strong>可调参数：</strong>发光强度、发光颜色、闪烁效果
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tip-box">
+                                    <h4>🎯 选择建议</h4>
+                                    <ul>
+                                        <li><strong>正式场合：</strong>建议使用书法或3D立体风格</li>
+                                        <li><strong>休闲娱乐：</strong>推荐卡通或霓虹风格</li>
+                                        <li><strong>品牌设计：</strong>根据品牌调性选择合适风格</li>
+                                        <li><strong>社交媒体：</strong>霓虹和卡通风格更受欢迎</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 参数调节 -->
+                        <section id="parameter-control" class="help-section">
+                            <h2 class="help-section-title">🎛️ 参数调节</h2>
+                            <div class="help-content-block">
+                                <h3>基础参数</h3>
+                                <p>所有风格都支持的通用参数：</p>
+
+                                <div class="param-list">
+                                    <div class="param-item">
+                                        <h4>🎨 文字颜色</h4>
+                                        <p>点击颜色选择器选择文字颜色，支持十六进制色值输入。提供常用颜色预设快速选择。</p>
+                                    </div>
+                                    <div class="param-item">
+                                        <h4>📏 文字大小</h4>
+                                        <p>拖动滑块调整字体大小（12-200px），实时显示当前数值。支持键盘方向键微调。</p>
+                                    </div>
+                                    <div class="param-item">
+                                        <h4>🖼️ 背景设置</h4>
+                                        <p>选择透明、纯色或渐变背景。纯色背景可自定义颜色，渐变背景自动匹配文字色调。</p>
+                                    </div>
+                                </div>
+
+                                <h3>风格专属参数</h3>
+                                <p>不同风格提供独特的参数控制：</p>
+
+                                <div class="tabs-container">
+                                    <div class="tab-buttons">
+                                        <button class="tab-button active" data-tab="calligraphy">书法风格</button>
+                                        <button class="tab-button" data-tab="cartoon">卡通风格</button>
+                                        <button class="tab-button" data-tab="3d">3D立体</button>
+                                        <button class="tab-button" data-tab="neon">霓虹效果</button>
+                                    </div>
+
+                                    <div class="tab-contents">
+                                        <div class="tab-content active" id="calligraphy-params">
+                                            <div class="param-item">
+                                                <h4>🖌️ 笔画粗细</h4>
+                                                <p>调整毛笔笔画的粗细程度，数值越高笔画越粗重。</p>
+                                            </div>
+                                            <div class="param-item">
+                                                <h4>💧 墨水效果</h4>
+                                                <p>控制墨水渗透和纹理效果的强度，营造传统书法质感。</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="tab-content" id="cartoon-params">
+                                            <div class="param-item">
+                                                <h4>📐 描边宽度</h4>
+                                                <p>设置文字外轮廓描边的宽度，增强卡通效果。</p>
+                                            </div>
+                                            <div class="param-item">
+                                                <h4>🎨 描边颜色</h4>
+                                                <p>自定义描边的颜色，通常使用对比色效果更佳。</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="tab-content" id="3d-params">
+                                            <div class="param-item">
+                                                <h4>📐 3D深度</h4>
+                                                <p>控制立体效果的深度，数值越大立体感越强。</p>
+                                            </div>
+                                            <div class="param-item">
+                                                <h4>🌫️ 阴影颜色</h4>
+                                                <p>设置立体阴影的颜色，建议使用较深的色调。</p>
+                                            </div>
+                                            <div class="param-item">
+                                                <h4>🔄 3D角度</h4>
+                                                <p>调整立体效果的投影角度（0-360度）。</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="tab-content" id="neon-params">
+                                            <div class="param-item">
+                                                <h4>✨ 发光强度</h4>
+                                                <p>控制霓虹发光效果的强度和范围。</p>
+                                            </div>
+                                            <div class="param-item">
+                                                <h4>🌈 发光颜色</h4>
+                                                <p>设置霓虹光的颜色，建议使用明亮饱和的颜色。</p>
+                                            </div>
+                                            <div class="param-item">
+                                                <h4>💫 闪烁效果</h4>
+                                                <p>开启后文字会产生随机闪烁效果，模拟真实霓虹灯。</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 导出下载 -->
+                        <section id="export-download" class="help-section">
+                            <h2 class="help-section-title">💾 导出下载</h2>
+                            <div class="help-content-block">
+                                <h3>支持格式</h3>
+                                <div class="format-grid">
+                                    <div class="format-item">
+                                        <h4>🖼️ PNG格式</h4>
+                                        <p><strong>特点：</strong>高质量位图格式，支持透明背景</p>
+                                        <p><strong>适用：</strong>网页使用、打印、设计素材</p>
+                                        <p><strong>文件大小：</strong>中等</p>
+                                    </div>
+                                    <div class="format-item">
+                                        <h4>🎬 GIF格式</h4>
+                                        <p><strong>特点：</strong>支持动画效果（霓虹闪烁）</p>
+                                        <p><strong>适用：</strong>社交媒体、网页动效</p>
+                                        <p><strong>文件大小：</strong>较大</p>
+                                    </div>
+                                    <div class="format-item">
+                                        <h4>📐 SVG格式</h4>
+                                        <p><strong>特点：</strong>矢量格式，无损缩放</p>
+                                        <p><strong>适用：</strong>Logo设计、印刷品</p>
+                                        <p><strong>文件大小：</strong>最小</p>
+                                    </div>
+                                </div>
+
+                                <h3>导出设置</h3>
+                                <div class="export-settings">
+                                    <div class="setting-item">
+                                        <h4>🎯 导出质量</h4>
+                                        <p>调整导出图片的质量（10%-100%）。质量越高文件越大，建议使用90%以获得最佳平衡。</p>
+                                    </div>
+                                    <div class="setting-item">
+                                        <h4>📏 导出尺寸</h4>
+                                        <ul>
+                                            <li><strong>标准(1x)：</strong>原始尺寸，适合网页使用</li>
+                                            <li><strong>高清(2x)：</strong>双倍尺寸，适合高分辨率显示</li>
+                                            <li><strong>超清(3x)：</strong>三倍尺寸，适合印刷用途</li>
+                                            <li><strong>自定义：</strong>指定具体像素尺寸</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <h3>导出操作</h3>
+                                <div class="steps-container">
+                                    <div class="step-item">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h4>选择格式</h4>
+                                            <p>点击右侧面板中的格式选项（PNG/GIF/SVG）。</p>
+                                        </div>
+                                    </div>
+                                    <div class="step-item">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h4>调整设置</h4>
+                                            <p>根据需要调整导出质量和尺寸设置。</p>
+                                        </div>
+                                    </div>
+                                    <div class="step-item">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <h4>下载文件</h4>
+                                            <p>点击"导出下载"按钮，文件会自动下载到本地。</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tip-box">
+                                    <h4>💡 导出技巧</h4>
+                                    <ul>
+                                        <li>使用 Ctrl+E 快捷键快速导出</li>
+                                        <li>点击"复制到剪贴板"可直接粘贴到其他应用</li>
+                                        <li>文件名会自动包含时间戳，避免重复</li>
+                                        <li>建议在导出前检查预览效果</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 历史收藏 -->
+                        <section id="history-favorites" class="help-section">
+                            <h2 class="help-section-title">📚 历史收藏</h2>
+                            <div class="help-content-block">
+                                <h3>历史记录</h3>
+                                <p>系统会自动保存您的创作历史，方便随时回看和重用：</p>
+                                
+                                <div class="feature-list">
+                                    <div class="feature-item">
+                                        <h4>🤖 自动保存</h4>
+                                        <p>每次渲染完成后自动保存当前配置到历史记录。</p>
+                                    </div>
+                                    <div class="feature-item">
+                                        <h4>🔍 快速预览</h4>
+                                        <p>鼠标悬停显示缩略图，点击即可应用配置。</p>
+                                    </div>
+                                    <div class="feature-item">
+                                        <h4>📅 时间标记</h4>
+                                        <p>显示创作时间，支持按时间排序查看。</p>
+                                    </div>
+                                    <div class="feature-item">
+                                        <h4>🗑️ 灵活管理</h4>
+                                        <p>支持单个删除或批量清空历史记录。</p>
+                                    </div>
+                                </div>
+
+                                <h3>我的收藏</h3>
+                                <p>将满意的作品配置保存到收藏夹，建立个人素材库：</p>
+
+                                <div class="favorite-workflow">
+                                    <div class="workflow-step">
+                                        <h4>📌 添加收藏</h4>
+                                        <ul>
+                                            <li>使用 Ctrl+S 快捷键</li>
+                                            <li>点击历史记录的收藏按钮</li>
+                                            <li>在全局菜单中选择"添加到收藏"</li>
+                                        </ul>
+                                    </div>
+                                    <div class="workflow-step">
+                                        <h4>🏷️ 编辑信息</h4>
+                                        <ul>
+                                            <li>自定义收藏名称</li>
+                                            <li>添加描述信息</li>
+                                            <li>设置分类标签</li>
+                                        </ul>
+                                    </div>
+                                    <div class="workflow-step">
+                                        <h4>🔄 使用收藏</h4>
+                                        <ul>
+                                            <li>点击收藏项快速应用</li>
+                                            <li>支持编辑和删除操作</li>
+                                            <li>可导出收藏配置文件</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="warning-box">
+                                    <h4>💾 数据存储说明</h4>
+                                    <p>历史记录和收藏数据保存在浏览器本地存储中。清除浏览器数据会导致历史记录丢失，建议定期导出重要的收藏配置。</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 快捷键 -->
+                        <section id="shortcuts" class="help-section">
+                            <h2 class="help-section-title">⌨️ 快捷键</h2>
+                            <div class="help-content-block">
+                                <p>熟练使用快捷键可以大幅提升创作效率：</p>
+
+                                <div class="shortcut-categories">
+                                    <div class="shortcut-category">
+                                        <h3>🎨 创作相关</h3>
+                                        <div class="shortcut-list">
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">Ctrl + L</kbd>
+                                                <span class="shortcut-desc">聚焦到文字输入框</span>
+                                            </div>
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">Ctrl + K</kbd>
+                                                <span class="shortcut-desc">清空文字输入</span>
+                                            </div>
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">1-4</kbd>
+                                                <span class="shortcut-desc">快速选择风格</span>
+                                            </div>
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">Ctrl + R</kbd>
+                                                <span class="shortcut-desc">重置所有参数</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="shortcut-category">
+                                        <h3>💾 文件操作</h3>
+                                        <div class="shortcut-list">
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">Ctrl + S</kbd>
+                                                <span class="shortcut-desc">保存到收藏</span>
+                                            </div>
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">Ctrl + E</kbd>
+                                                <span class="shortcut-desc">导出文件</span>
+                                            </div>
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">Ctrl + Z</kbd>
+                                                <span class="shortcut-desc">撤销操作</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="shortcut-category">
+                                        <h3>🖼️ 视图控制</h3>
+                                        <div class="shortcut-list">
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">Ctrl + Enter</kbd>
+                                                <span class="shortcut-desc">强制重新渲染</span>
+                                            </div>
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">F11</kbd>
+                                                <span class="shortcut-desc">全屏切换</span>
+                                            </div>
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">双击预览</kbd>
+                                                <span class="shortcut-desc">重置视图</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="shortcut-category">
+                                        <h3>❓ 帮助系统</h3>
+                                        <div class="shortcut-list">
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">Ctrl + /</kbd>
+                                                <span class="shortcut-desc">显示快捷键帮助</span>
+                                            </div>
+                                            <div class="shortcut-item">
+                                                <kbd class="shortcut-key">ESC</kbd>
+                                                <span class="shortcut-desc">清空选择/关闭对话框</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 常见问题 -->
+                        <section id="faq" class="help-section">
+                            <h2 class="help-section-title">❓ 常见问题</h2>
+                            <div class="help-content-block">
+                                <div class="faq-list">
+                                    <div class="faq-item">
+                                        <h3 class="faq-question">为什么我的浏览器无法正常显示效果？</h3>
+                                        <div class="faq-answer">
+                                            <p>ArtText Studio 需要现代浏览器支持。推荐使用：</p>
+                                            <ul>
+                                                <li>Chrome 70+ / Edge 79+</li>
+                                                <li>Firefox 65+</li>
+                                                <li>Safari 12+</li>
+                                            </ul>
+                                            <p>如果使用的是旧版本浏览器，请升级到最新版本。</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="faq-item">
+                                        <h3 class="faq-question">导出的图片质量不够清晰怎么办？</h3>
+                                        <div class="faq-answer">
+                                            <p>可以通过以下方式提升图片质量：</p>
+                                            <ul>
+                                                <li>在导出设置中选择"高清(2x)"或"超清(3x)"</li>
+                                                <li>调整导出质量到90%-100%</li>
+                                                <li>使用PNG格式而非GIF格式</li>
+                                                <li>在应用设置中提升渲染质量</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="faq-item">
+                                        <h3 class="faq-question">为什么某些字体显示效果不佳？</h3>
+                                        <div class="faq-answer">
+                                            <p>字体显示效果受多个因素影响：</p>
+                                            <ul>
+                                                <li><strong>字符复杂度：</strong>复杂字符在小尺寸下可能不清晰</li>
+                                                <li><strong>风格适配：</strong>不同风格对某些字符的支持程度不同</li>
+                                                <li><strong>尺寸设置：</strong>过小的字体可能影响细节显示</li>
+                                            </ul>
+                                            <p>建议调整字体大小或尝试其他风格。</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="faq-item">
+                                        <h3 class="faq-question">历史记录突然消失了怎么办？</h3>
+                                        <div class="faq-answer">
+                                            <p>历史记录丢失的可能原因：</p>
+                                            <ul>
+                                                <li>浏览器清理了本地存储数据</li>
+                                                <li>使用了无痕/隐私浏览模式</li>
+                                                <li>浏览器存储空间不足</li>
+                                            </ul>
+                                            <p>建议定期导出重要的收藏配置，避免数据丢失。</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="faq-item">
+                                        <h3 class="faq-question">可以在移动设备上使用吗？</h3>
+                                        <div class="faq-answer">
+                                            <p>ArtText Studio 支持移动设备访问：</p>
+                                            <ul>
+                                                <li>响应式设计，自适应屏幕尺寸</li>
+                                                <li>支持触摸操作和手势</li>
+                                                <li>主要功能在手机上完全可用</li>
+                                            </ul>
+                                            <p>为获得最佳体验，推荐在平板或电脑上使用。</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="faq-item">
+                                        <h3 class="faq-question">如何获得更多字体风格？</h3>
+                                        <div class="faq-answer">
+                                            <p>目前版本提供四种核心风格，未来版本将添加更多选择：</p>
+                                            <ul>
+                                                <li>手写字体风格</li>
+                                                <li>科技风格字体</li>
+                                                <li>艺术字体效果</li>
+                                                <li>自定义风格支持</li>
+                                            </ul>
+                                            <p>敬请关注产品更新动态。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 故障排除 -->
+                        <section id="troubleshooting" class="help-section">
+                            <h2 class="help-section-title">🔧 故障排除</h2>
+                            <div class="help-content-block">
+                                <h3>常见问题解决方案</h3>
+
+                                <div class="troubleshoot-list">
+                                    <div class="troubleshoot-item">
+                                        <h4>🚫 页面加载失败</h4>
+                                        <div class="solution-steps">
+                                            <p><strong>可能原因：</strong>网络连接问题或浏览器缓存</p>
+                                            <ol>
+                                                <li>检查网络连接是否正常</li>
+                                                <li>刷新页面（Ctrl+F5 强制刷新）</li>
+                                                <li>清除浏览器缓存和Cookie</li>
+                                                <li>尝试使用无痕模式访问</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+
+                                    <div class="troubleshoot-item">
+                                        <h4>🎨 渲染效果异常</h4>
+                                        <div class="solution-steps">
+                                            <p><strong>可能原因：</strong>参数设置冲突或浏览器兼容性</p>
+                                            <ol>
+                                                <li>点击"重置参数"恢复默认设置</li>
+                                                <li>尝试切换其他风格</li>
+                                                <li>调整字体大小到合理范围</li>
+                                                <li>检查浏览器是否为最新版本</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+
+                                    <div class="troubleshoot-item">
+                                        <h4>💾 导出功能不工作</h4>
+                                        <div class="solution-steps">
+                                            <p><strong>可能原因：</strong>浏览器安全限制或存储空间不足</p>
+                                            <ol>
+                                                <li>确认浏览器允许文件下载</li>
+                                                <li>检查本地磁盘空间是否充足</li>
+                                                <li>尝试使用PNG格式导出</li>
+                                                <li>降低导出尺寸和质量</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+
+                                    <div class="troubleshoot-item">
+                                        <h4>⚡ 应用运行缓慢</h4>
+                                        <div class="solution-steps">
+                                            <p><strong>可能原因：</strong>设备性能限制或参数设置过高</p>
+                                            <ol>
+                                                <li>降低渲染质量设置</li>
+                                                <li>关闭其他占用资源的标签页</li>
+                                                <li>清理浏览器缓存</li>
+                                                <li>重启浏览器释放内存</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="contact-support">
+                                    <h3>📞 联系技术支持</h3>
+                                    <p>如果以上方案都无法解决问题，请联系我们：</p>
+                                    <div class="support-info">
+                                        <div class="support-item">
+                                            <strong>📧 邮件支持：</strong>
+                                            <p>发送问题描述和错误截图到 support@arttext.studio</p>
+                                        </div>
+                                        <div class="support-item">
+                                            <strong>🔍 问题报告：</strong>
+                                            <p>请包含以下信息以便我们快速定位问题：</p>
+                                            <ul>
+                                                <li>浏览器名称和版本</li>
+                                                <li>操作系统信息</li>
+                                                <li>具体的操作步骤</li>
+                                                <li>错误信息截图</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="app-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <div class="footer-logo">
+                            <div class="logo-icon">A</div>
+                            <span>ArtText Studio</span>
+                        </div>
+                        <p class="footer-description">专业的在线艺术字生成平台</p>
+                    </div>
+                    <div class="footer-right">
+                        <div class="footer-links">
+                            <a href="index.html">首页</a>
+                            <a href="about.html">关于</a>
+                            <a href="help.html">帮助</a>
+                        </div>
+                        <p class="footer-copyright">
+                            © 2024 ArtText Studio. All rights reserved.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" id="backToTop" title="返回顶部">
+        <span>↑</span>
+    </button>
+
+    <!-- JavaScript文件 -->
+    <script src="js/common.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/help.js"></script>
+</body>
+</html>

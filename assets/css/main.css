@@ -1,0 +1,813 @@
+/**
+ * ArtText Studio 3.0 - 主样式文件
+ * 五引擎架构的全能型多媒体艺术字生成平台
+ */
+
+/* ==========================
+   CSS 变量和全局配置
+========================== */
+:root {
+    /* 全局颜色系统 */
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-gray-50: #f9fafb;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-300: #d1d5db;
+    --color-gray-400: #9ca3af;
+    --color-gray-500: #6b7280;
+    --color-gray-600: #4b5563;
+    --color-gray-700: #374151;
+    --color-gray-800: #1f2937;
+    --color-gray-900: #111827;
+    
+    /* 传统艺术字模式颜色 */
+    --traditional-primary: #6366F1;
+    --traditional-secondary: #10B981;
+    --traditional-accent: #8B5CF6;
+    --traditional-background: #ffffff;
+    --traditional-surface: #f8fafc;
+    --traditional-border: #e2e8f0;
+    --traditional-text-primary: #1e293b;
+    --traditional-text-secondary: #64748b;
+    
+    /* ASCII艺术字模式颜色 */
+    --ascii-primary: #10B981;
+    --ascii-secondary: #569CD6;
+    --ascii-accent: #4ADE80;
+    --ascii-background: #0D1117;
+    --ascii-surface: #161B22;
+    --ascii-border: #21262D;
+    --ascii-text-primary: #C9D1D9;
+    --ascii-text-secondary: #8B949E;
+    
+    /* 中文艺术字模式颜色 */
+    --chinese-primary: #DC2626;
+    --chinese-secondary: #B91C1C;
+    --chinese-accent: #F59E0B;
+    --chinese-background: #FFF8DC;
+    --chinese-surface: #FEFCE8;
+    --chinese-border: #E5E7EB;
+    --chinese-text-primary: #2C3E50;
+    --chinese-text-secondary: #718096;
+    
+    /* 图片转ASCII模式颜色 */
+    --image-primary: #7C3AED;
+    --image-secondary: #A855F7;
+    --image-accent: #C084FC;
+    --image-background: #FAFAFA;
+    --image-surface: #F5F5F5;
+    --image-border: #E0E0E0;
+    --image-text-primary: #424242;
+    --image-text-secondary: #757575;
+    
+    /* 视频转ASCII模式颜色 */
+    --video-primary: #EF4444;
+    --video-secondary: #F97316;
+    --video-accent: #FDE047;
+    --video-background: #0A0A0A;
+    --video-surface: #1A1A1A;
+    --video-border: #2A2A2A;
+    --video-text-primary: #FAFAFA;
+    --video-text-secondary: #A3A3A3;
+    
+    /* 当前活动的颜色变量（动态切换） */
+    --current-primary: var(--traditional-primary);
+    --current-secondary: var(--traditional-secondary);
+    --current-accent: var(--traditional-accent);
+    --current-background: var(--traditional-background);
+    --current-surface: var(--traditional-surface);
+    --current-border: var(--traditional-border);
+    --current-text-primary: var(--traditional-text-primary);
+    --current-text-secondary: var(--traditional-text-secondary);
+    
+    /* 字体系统 */
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
+    --font-chinese: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    
+    /* 字体大小 */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.25rem;
+    
+    /* 间距系统 */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    
+    /* 圆角 */
+    --radius-sm: 0.125rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    
+    /* 阴影 */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    
+    /* 过渡动画 */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 350ms ease;
+    
+    /* Z-index层级 */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    --z-toast: 1080;
+}
+
+/* ==========================
+   全局重置和基础样式
+========================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    line-height: 1.5;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    color: var(--current-text-primary);
+    background-color: var(--current-background);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--current-surface);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--current-border);
+    border-radius: var(--radius-lg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--current-text-secondary);
+}
+
+/* ==========================
+   导航栏样式
+========================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: var(--current-background);
+    border-bottom: 1px solid var(--current-border);
+    backdrop-filter: blur(10px);
+    z-index: var(--z-sticky);
+    transition: all var(--transition-normal);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    max-width: 100%;
+    padding: 0 var(--space-6);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 600;
+    font-size: var(--text-xl);
+    color: var(--current-primary);
+}
+
+.nav-brand i {
+    font-size: var(--text-2xl);
+    background: linear-gradient(135deg, var(--current-primary), var(--current-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.version-badge {
+    background: var(--current-primary);
+    color: white;
+    padding: 2px 8px;
+    border-radius: var(--radius-lg);
+    font-size: var(--text-xs);
+    font-weight: 500;
+}
+
+.nav-menu {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: none;
+    background: transparent;
+    color: var(--current-text-secondary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-item:hover {
+    background: var(--current-surface);
+    color: var(--current-text-primary);
+}
+
+.nav-item.active {
+    background: var(--current-primary);
+    color: white;
+}
+
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 2px;
+    background: var(--current-primary);
+    border-radius: var(--radius-sm);
+}
+
+.nav-actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.action-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--current-surface);
+    color: var(--current-text-secondary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.action-btn:hover {
+    background: var(--current-primary);
+    color: white;
+}
+
+/* ==========================
+   主容器布局
+========================== */
+.main-container {
+    display: flex;
+    margin-top: 64px;
+    min-height: calc(100vh - 64px);
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    width: 320px;
+    background: var(--current-surface);
+    border-right: 1px solid var(--current-border);
+    overflow-y: auto;
+    transition: all var(--transition-normal);
+}
+
+.control-panel {
+    padding: var(--space-6);
+}
+
+.engine-controls {
+    display: block;
+    animation: fadeInUp 0.3s ease;
+}
+
+.engine-controls.hidden {
+    display: none;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.control-section {
+    margin-bottom: var(--space-8);
+}
+
+.control-section h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--current-text-primary);
+    margin-bottom: var(--space-4);
+}
+
+.control-section h3 i {
+    color: var(--current-primary);
+}
+
+/* ==========================
+   输入控件样式
+========================== */
+.input-group {
+    margin-bottom: var(--space-4);
+}
+
+.input-group textarea,
+.input-group input[type="text"] {
+    width: 100%;
+    padding: var(--space-3);
+    border: 1px solid var(--current-border);
+    border-radius: var(--radius-md);
+    background: var(--current-background);
+    color: var(--current-text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    resize: vertical;
+    transition: all var(--transition-fast);
+}
+
+.input-group textarea:focus,
+.input-group input[type="text"]:focus {
+    outline: none;
+    border-color: var(--current-primary);
+    box-shadow: 0 0 0 3px var(--current-primary)33;
+}
+
+.input-group textarea {
+    min-height: 80px;
+    max-height: 120px;
+}
+
+/* 参数控制 */
+.parameter-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.control-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.control-row label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--current-text-primary);
+}
+
+/* 滑块样式 */
+.range-input {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.range-input input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: var(--current-border);
+    border-radius: var(--radius-sm);
+    outline: none;
+}
+
+.range-input input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--current-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.range-input input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.range-input span {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--current-primary);
+    background: var(--current-primary)1a;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    min-width: 40px;
+    text-align: center;
+}
+
+/* 选择框样式 */
+select {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--current-border);
+    border-radius: var(--radius-md);
+    background: var(--current-background);
+    color: var(--current-text-primary);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--current-primary);
+    box-shadow: 0 0 0 3px var(--current-primary)33;
+}
+
+/* 复选框样式 */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--current-text-primary);
+}
+
+.checkbox-label input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--current-border);
+    border-radius: var(--radius-sm);
+    position: relative;
+    transition: all var(--transition-fast);
+    background: var(--current-background);
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark {
+    background: var(--current-primary);
+    border-color: var(--current-primary);
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+    content: '✓';
+    position: absolute;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* 颜色选择器 */
+input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: 1px solid var(--current-border);
+    border-radius: var(--radius-md);
+    background: var(--current-background);
+    cursor: pointer;
+    padding: 2px;
+    transition: all var(--transition-fast);
+}
+
+input[type="color"]:hover {
+    border-color: var(--current-primary);
+}
+
+/* ==========================
+   工作区域样式
+========================== */
+.workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--current-background);
+}
+
+.workspace-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--current-border);
+    background: var(--current-surface);
+}
+
+.workspace-title h2 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--current-text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.workspace-title p {
+    font-size: var(--text-sm);
+    color: var(--current-text-secondary);
+}
+
+.workspace-actions {
+    display: flex;
+    gap: var(--space-3);
+}
+
+/* 预览区域 */
+.preview-area {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.engine-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-normal);
+    padding: var(--space-6);
+    overflow: auto;
+}
+
+.engine-preview.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ASCII输出区域 */
+.ascii-output {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1;
+    white-space: pre;
+    background: var(--current-surface);
+    color: var(--current-text-primary);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--current-border);
+    overflow: auto;
+    max-height: 70vh;
+    box-shadow: var(--shadow-md);
+}
+
+/* ==========================
+   按钮组件
+========================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--current-primary);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--current-secondary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: var(--current-surface);
+    color: var(--current-text-primary);
+    border-color: var(--current-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--current-primary);
+    color: white;
+    border-color: var(--current-primary);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--current-primary);
+    border-color: var(--current-primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+    background: var(--current-primary);
+    color: white;
+}
+
+.btn-danger {
+    background: #EF4444;
+    color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #DC2626;
+}
+
+/* ==========================
+   上传区域
+========================== */
+.upload-area {
+    border: 2px dashed var(--current-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8);
+    text-align: center;
+    transition: all var(--transition-fast);
+    background: var(--current-surface);
+}
+
+.upload-area:hover,
+.upload-area.drag-over {
+    border-color: var(--current-primary);
+    background: var(--current-primary)0a;
+}
+
+.upload-area i {
+    font-size: var(--text-4xl);
+    color: var(--current-text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.upload-area p {
+    color: var(--current-text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.upload-btn {
+    background: var(--current-primary);
+    color: white;
+    border: none;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.upload-btn:hover {
+    background: var(--current-secondary);
+    transform: translateY(-1px);
+}
+
+/* ==========================
+   响应式设计
+========================== */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 280px;
+    }
+    
+    .control-panel {
+        padding: var(--space-4);
+    }
+    
+    .workspace-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+    }
+    
+    .workspace-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 0 var(--space-4);
+    }
+    
+    .nav-menu {
+        display: none; /* 需要添加移动端菜单 */
+    }
+    
+    .main-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        max-height: 40vh;
+        order: 2;
+    }
+    
+    .workspace {
+        order: 1;
+    }
+    
+    .workspace-header {
+        padding: var(--space-4);
+    }
+    
+    .preview-area {
+        min-height: 60vh;
+    }
+    
+    .engine-preview {
+        padding: var(--space-4);
+    }
+}
+
+/* ==========================
+   通用工具类
+========================== */
+.hidden { display: none !important; }
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.font-mono { font-family: var(--font-mono); }
+.font-chinese { font-family: var(--font-chinese); }
+
+/* 滚动增强 */
+.smooth-scroll {
+    scroll-behavior: smooth;
+}

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtText Studio 3.0 - 全能型艺术字生成平台</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="assets/css/main.css" rel="stylesheet">
+    <link href="assets/css/themes.css" rel="stylesheet">
+    <link href="assets/css/components.css" rel="stylesheet">
+    <link href="assets/css/engines.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-magic"></i>
+                <span class="brand-text">ArtText Studio</span>
+                <span class="version-badge">3.0</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-engine="traditional">
+                    <i class="fas fa-font"></i>
+                    <span>传统艺术字</span>
+                </button>
+                <button class="nav-item" data-engine="ascii">
+                    <i class="fas fa-terminal"></i>
+                    <span>ASCII艺术字</span>
+                </button>
+                <button class="nav-item" data-engine="chinese">
+                    <i class="fas fa-paint-brush"></i>
+                    <span>中文艺术字</span>
+                </button>
+                <button class="nav-item" data-engine="imageascii">
+                    <i class="fas fa-image"></i>
+                    <span>图片转ASCII</span>
+                </button>
+                <button class="nav-item" data-engine="videoascii">
+                    <i class="fas fa-video"></i>
+                    <span>视频转ASCII</span>
+                </button>
+            </nav>
+            
+            <div class="nav-actions">
+                <button class="action-btn" id="save-project">
+                    <i class="fas fa-save"></i>
+                </button>
+                <button class="action-btn" id="export-project">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="action-btn" id="settings-btn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main-container">
+        <!-- 侧边栏控制面板 -->
+        <aside class="sidebar">
+            <div class="control-panel">
+                <!-- 传统艺术字控制面板 -->
+                <div class="engine-controls" id="traditional-controls">
+                    <div class="control-section">
+                        <h3><i class="fas fa-font"></i> 文本内容</h3>
+                        <div class="input-group">
+                            <textarea id="traditional-text-input" placeholder="输入您的文字内容...">ArtText Studio</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-palette"></i> 样式选择</h3>
+                        <div id="traditional-style-selector" class="style-grid"></div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-sliders-h"></i> 参数调整</h3>
+                        <div class="parameter-controls">
+                            <div class="control-row">
+                                <label>字体大小</label>
+                                <div class="range-input">
+                                    <input type="range" id="traditional-font-size" min="12" max="120" value="48">
+                                    <span id="traditional-font-size-value">48</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>字体颜色</label>
+                                <input type="color" id="traditional-color" value="#6366F1">
+                            </div>
+                            <div class="control-row">
+                                <label>背景颜色</label>
+                                <input type="color" id="traditional-bg-color" value="#ffffff">
+                            </div>
+                            <div class="control-row">
+                                <label>特效强度</label>
+                                <div class="range-input">
+                                    <input type="range" id="traditional-effect-intensity" min="0" max="100" value="50">
+                                    <span id="traditional-effect-intensity-value">50</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>字间距</label>
+                                <div class="range-input">
+                                    <input type="range" id="traditional-letter-spacing" min="-10" max="20" value="0">
+                                    <span id="traditional-letter-spacing-value">0</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="traditional-shadow-enabled" checked>
+                                    <span class="checkmark"></span>
+                                    启用阴影效果
+                                </label>
+                            </div>
+                            <div class="control-row">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="traditional-gradient-enabled">
+                                    <span class="checkmark"></span>
+                                    启用渐变效果
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ASCII艺术字控制面板 -->
+                <div class="engine-controls hidden" id="ascii-controls">
+                    <div class="control-section">
+                        <h3><i class="fas fa-terminal"></i> 文本内容</h3>
+                        <div class="input-group">
+                            <input type="text" id="ascii-text-input" placeholder="输入英文文字..." value="ASCII ART">
+                        </div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-cube"></i> 字体样式</h3>
+                        <div id="ascii-font-selector" class="style-grid"></div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-cogs"></i> 参数设置</h3>
+                        <div class="parameter-controls">
+                            <div class="control-row">
+                                <label>字符宽度</label>
+                                <div class="range-input">
+                                    <input type="range" id="ascii-char-width" min="1" max="3" value="1">
+                                    <span id="ascii-char-width-value">1</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>字符高度</label>
+                                <div class="range-input">
+                                    <input type="range" id="ascii-char-height" min="1" max="3" value="1">
+                                    <span id="ascii-char-height-value">1</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>字间距</label>
+                                <div class="range-input">
+                                    <input type="range" id="ascii-letter-spacing" min="0" max="5" value="1">
+                                    <span id="ascii-letter-spacing-value">1</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>行间距</label>
+                                <div class="range-input">
+                                    <input type="range" id="ascii-line-spacing" min="1" max="3" value="1">
+                                    <span id="ascii-line-spacing-value">1</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>字符集</label>
+                                <select id="ascii-charset">
+                                    <option value="standard">标准字符</option>
+                                    <option value="extended">扩展字符</option>
+                                    <option value="blocks">块状字符</option>
+                                    <option value="custom">自定义</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label>对齐方式</label>
+                                <select id="ascii-alignment">
+                                    <option value="left">左对齐</option>
+                                    <option value="center">居中</option>
+                                    <option value="right">右对齐</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="ascii-invert-colors">
+                                    <span class="checkmark"></span>
+                                    反转颜色
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 中文艺术字控制面板 -->
+                <div class="engine-controls hidden" id="chinese-controls">
+                    <div class="control-section">
+                        <h3><i class="fas fa-brush"></i> 文本内容</h3>
+                        <div class="input-group">
+                            <textarea id="chinese-text-input" placeholder="请输入中文内容...">艺术字工坊</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-font"></i> 字体选择</h3>
+                        <div id="chinese-font-selector" class="font-grid"></div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-paint-brush"></i> 书法工具</h3>
+                        <div id="calligraphy-toolbar"></div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-adjust"></i> 样式设置</h3>
+                        <div class="parameter-controls">
+                            <div class="control-row">
+                                <label>字体大小</label>
+                                <div class="range-input">
+                                    <input type="range" id="chinese-font-size" min="20" max="120" value="48">
+                                    <span id="chinese-font-size-value">48</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>字体颜色</label>
+                                <input type="color" id="chinese-color" value="#2C3E50">
+                            </div>
+                            <div class="control-row">
+                                <label>背景颜色</label>
+                                <input type="color" id="chinese-bg-color" value="#FFF8DC">
+                            </div>
+                            <div class="control-row">
+                                <label>布局模式</label>
+                                <select id="chinese-layout-mode">
+                                    <option value="horizontal">横向排列</option>
+                                    <option value="vertical">竖向排列</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label>书写模式</label>
+                                <select id="chinese-writing-mode">
+                                    <option value="modern">现代横排</option>
+                                    <option value="traditional">传统竖排</option>
+                                    <option value="poetry">诗词排版</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label>行间距</label>
+                                <div class="range-input">
+                                    <input type="range" id="chinese-line-height" min="1.0" max="3.0" step="0.1" value="1.8">
+                                    <span id="chinese-line-height-value">1.8</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="chinese-ink-effect">
+                                    <span class="checkmark"></span>
+                                    水墨效果
+                                </label>
+                            </div>
+                            <div class="control-row">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="chinese-seal-stamp">
+                                    <span class="checkmark"></span>
+                                    印章装饰
+                                </label>
+                            </div>
+                            <div class="control-row">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="chinese-paper-texture" checked>
+                                    <span class="checkmark"></span>
+                                    纸质纹理
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-dragon"></i> 文化元素</h3>
+                        <div id="cultural-elements-panel"></div>
+                    </div>
+                </div>
+
+                <!-- 图片转ASCII控制面板 -->
+                <div class="engine-controls hidden" id="imageascii-controls">
+                    <div class="control-section">
+                        <h3><i class="fas fa-upload"></i> 上传图片</h3>
+                        <div class="upload-area" id="image-drop-zone">
+                            <i class="fas fa-image"></i>
+                            <p>拖拽图片到此处，或点击选择文件</p>
+                            <input type="file" id="image-uploader" accept="image/*" hidden>
+                            <button class="upload-btn" onclick="document.getElementById('image-uploader').click()">
+                                选择图片
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-cog"></i> 转换设置</h3>
+                        <div class="parameter-controls">
+                            <div class="control-row">
+                                <label>输出宽度</label>
+                                <div class="range-input">
+                                    <input type="range" id="image-output-width" min="20" max="200" value="80">
+                                    <span id="image-output-width-value">80</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>输出高度</label>
+                                <div class="range-input">
+                                    <input type="range" id="image-output-height" min="10" max="100" value="40">
+                                    <span id="image-output-height-value">40</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>对比度</label>
+                                <div class="range-input">
+                                    <input type="range" id="image-contrast" min="0.1" max="2.0" step="0.1" value="1.0">
+                                    <span id="image-contrast-value">1.0</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>亮度</label>
+                                <div class="range-input">
+                                    <input type="range" id="image-brightness" min="-100" max="100" value="0">
+                                    <span id="image-brightness-value">0</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>字符集</label>
+                                <select id="image-charset">
+                                    <option value="standard">标准</option>
+                                    <option value="detailed">详细</option>
+                                    <option value="blocks">块状</option>
+                                    <option value="simple">简单</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label>密度</label>
+                                <select id="image-density">
+                                    <option value="low">低</option>
+                                    <option value="medium">中</option>
+                                    <option value="high">高</option>
+                                    <option value="ultra">超高</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label>颜色模式</label>
+                                <select id="image-color-mode">
+                                    <option value="monochrome">黑白</option>
+                                    <option value="grayscale">灰度</option>
+                                    <option value="colored">彩色</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label>算法</label>
+                                <select id="image-algorithm">
+                                    <option value="luminance">亮度映射</option>
+                                    <option value="edge">边缘检测</option>
+                                    <option value="dither">误差扩散</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 视频转ASCII控制面板 -->
+                <div class="engine-controls hidden" id="videoascii-controls">
+                    <div class="control-section">
+                        <h3><i class="fas fa-video"></i> 上传视频</h3>
+                        <div class="upload-area" id="video-drop-zone">
+                            <i class="fas fa-video"></i>
+                            <p>拖拽视频到此处，或点击选择文件</p>
+                            <input type="file" id="video-uploader" accept="video/*" hidden>
+                            <button class="upload-btn" onclick="document.getElementById('video-uploader').click()">
+                                选择视频
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-server"></i> 处理模式</h3>
+                        <div id="processing-mode-selector"></div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-settings"></i> 视频设置</h3>
+                        <div class="parameter-controls">
+                            <div class="control-row">
+                                <label>输出宽度</label>
+                                <div class="range-input">
+                                    <input type="range" id="video-output-width" min="20" max="120" value="60">
+                                    <span id="video-output-width-value">60</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>输出高度</label>
+                                <div class="range-input">
+                                    <input type="range" id="video-output-height" min="10" max="60" value="30">
+                                    <span id="video-output-height-value">30</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>帧率</label>
+                                <div class="range-input">
+                                    <input type="range" id="video-frame-rate" min="1" max="30" value="10">
+                                    <span id="video-frame-rate-value">10</span>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <label>质量</label>
+                                <select id="video-quality">
+                                    <option value="low">低质量</option>
+                                    <option value="medium">中质量</option>
+                                    <option value="high">高质量</option>
+                                    <option value="ultra">超高质量</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label>输出格式</label>
+                                <select id="video-output-format">
+                                    <option value="gif">GIF动画</option>
+                                    <option value="html5">HTML5动画</option>
+                                    <option value="frames">帧序列</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label>字符集</label>
+                                <select id="video-charset">
+                                    <option value="blocks">块状字符</option>
+                                    <option value="standard">标准字符</option>
+                                    <option value="detailed">详细字符</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-play"></i> 操作控制</h3>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" id="start-video-processing">
+                                <i class="fas fa-play"></i>
+                                开始转换
+                            </button>
+                            <button class="btn btn-secondary" id="pause-video-processing" disabled>
+                                <i class="fas fa-pause"></i>
+                                暂停
+                            </button>
+                            <button class="btn btn-danger" id="stop-video-processing" disabled>
+                                <i class="fas fa-stop"></i>
+                                停止
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-section">
+                        <h3><i class="fas fa-chart-line"></i> 处理进度</h3>
+                        <div id="video-progress-container"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主要工作区域 -->
+        <section class="workspace">
+            <div class="workspace-header">
+                <div class="workspace-title">
+                    <h2 id="current-engine-title">传统艺术字</h2>
+                    <p id="current-engine-desc">创建现代简约、书法风格、卡通、3D立体、霓虹效果等多种艺术字</p>
+                </div>
+                <div class="workspace-actions">
+                    <button class="btn btn-outline" id="reset-engine">
+                        <i class="fas fa-redo"></i>
+                        重置
+                    </button>
+                    <button class="btn btn-primary" id="export-result">
+                        <i class="fas fa-download"></i>
+                        导出
+                    </button>
+                    <button class="btn btn-secondary" id="copy-result">
+                        <i class="fas fa-copy"></i>
+                        复制
+                    </button>
+                </div>
+            </div>
+            
+            <div class="preview-area">
+                <!-- 传统艺术字预览 -->
+                <div class="engine-preview active" id="traditional-preview">
+                    <div id="traditional-preview-container"></div>
+                </div>
+                
+                <!-- ASCII艺术字预览 -->
+                <div class="engine-preview" id="ascii-preview">
+                    <div id="ascii-output" class="ascii-output"></div>
+                    <div class="code-preview-section">
+                        <h4>代码预览</h4>
+                        <pre id="ascii-code-preview"></pre>
+                    </div>
+                </div>
+                
+                <!-- 中文艺术字预览 -->
+                <div class="engine-preview" id="chinese-preview">
+                    <div id="chinese-preview-container"></div>
+                </div>
+                
+                <!-- 图片转ASCII预览 -->
+                <div class="engine-preview" id="imageascii-preview">
+                    <div id="image-ascii-output" class="ascii-output"></div>
+                </div>
+                
+                <!-- 视频转ASCII预览 -->
+                <div class="engine-preview" id="videoascii-preview">
+                    <div class="video-preview-area">
+                        <video id="video-preview" controls style="display: none;"></video>
+                    </div>
+                    <div id="video-ascii-output" class="ascii-output"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 通知系统 -->
+    <div id="notification-container"></div>
+
+    <!-- 设置对话框 -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>设置</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <h4>界面设置</h4>
+                    <div class="setting-item">
+                        <label>主题模式</label>
+                        <select id="theme-mode">
+                            <option value="light">浅色模式</option>
+                            <option value="dark">深色模式</option>
+                            <option value="auto">跟随系统</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>语言</label>
+                        <select id="language">
+                            <option value="zh-CN">简体中文</option>
+                            <option value="en-US">English</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <h4>性能设置</h4>
+                    <div class="setting-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="hardware-acceleration" checked>
+                            <span class="checkmark"></span>
+                            启用硬件加速
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="auto-save" checked>
+                            <span class="checkmark"></span>
+                            自动保存项目
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-settings">取消</button>
+                <button class="btn btn-primary" id="save-settings">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导出对话框 -->
+    <div class="modal" id="export-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>导出设置</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <div class="format-group">
+                        <h4>导出格式</h4>
+                        <div class="format-grid">
+                            <div class="format-option" data-format="png">
+                                <i class="fas fa-image"></i>
+                                <span>PNG图片</span>
+                            </div>
+                            <div class="format-option" data-format="jpg">
+                                <i class="fas fa-image"></i>
+                                <span>JPG图片</span>
+                            </div>
+                            <div class="format-option" data-format="svg">
+                                <i class="fas fa-vector-square"></i>
+                                <span>SVG矢量</span>
+                            </div>
+                            <div class="format-option" data-format="txt">
+                                <i class="fas fa-file-alt"></i>
+                                <span>纯文本</span>
+                            </div>
+                            <div class="format-option" data-format="html">
+                                <i class="fas fa-code"></i>
+                                <span>HTML代码</span>
+                            </div>
+                            <div class="format-option" data-format="json">
+                                <i class="fas fa-brackets-curly"></i>
+                                <span>JSON数据</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quality-group">
+                        <h4>质量设置</h4>
+                        <div class="quality-slider">
+                            <label>图片质量</label>
+                            <div class="range-input">
+                                <input type="range" id="export-quality" min="0.1" max="1.0" step="0.1" value="0.9">
+                                <span id="export-quality-value">90%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-export">取消</button>
+                <button class="btn btn-primary" id="confirm-export">导出</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 引用 -->
+    <script src="assets/js/core/EventBus.js"></script>
+    <script src="assets/js/core/StateManager.js"></script>
+    <script src="assets/js/core/ThemeManager.js"></script>
+    <script src="assets/js/core/NotificationManager.js"></script>
+    <script src="assets/js/engines/TraditionalEngine.js"></script>
+    <script src="assets/js/engines/ASCIIEngine.js"></script>
+    <script src="assets/js/engines/ChineseEngine.js"></script>
+    <script src="assets/js/engines/ImageASCIIEngine.js"></script>
+    <script src="assets/js/engines/VideoASCIIEngine.js"></script>
+    <script src="assets/js/core/EngineRouter.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

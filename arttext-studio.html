@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ArtText Studio - 双模式艺术字生成器，支持传统艺术字和ASCII艺术字创作">
+    <meta name="keywords" content="艺术字生成器, ASCII艺术字, 文字设计工具, 在线设计">
+    <meta name="author" content="ArtText Studio">
+    
+    <title>ArtText Studio - 双模式艺术字生成器</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎨%3C/text%3E%3C/svg%3E">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/arttext-studio.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="js/common.js" as="script">
+    <link rel="preload" href="js/components.js" as="script">
+    <link rel="preload" href="js/arttext-studio.js" as="script">
+</head>
+<body>
+    <!-- 主应用界面 -->
+    <div class="app-container">
+        <!-- 顶部导航栏 -->
+        <header class="app-header">
+            <div class="header-left">
+                <a href="index.html" class="logo-link">
+                    <h1 class="logo">ArtText Studio</h1>
+                </a>
+                <span class="version">v2.0</span>
+            </div>
+            
+            <div class="header-center">
+                <!-- 模式切换器 -->
+                <div class="mode-toggle" id="modeToggle">
+                    <button class="mode-toggle-btn active" data-mode="traditional">
+                        🎨 传统模式
+                    </button>
+                    <button class="mode-toggle-btn" data-mode="ascii">
+                        ▓▒░ ASCII模式
+                    </button>
+                    <div class="mode-toggle-slider"></div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <button class="btn btn-ghost" id="helpBtn" title="帮助 (F1)">❓</button>
+                <button class="btn btn-ghost" id="settingsBtn" title="设置">⚙️</button>
+                <button class="btn btn-primary" id="exportBtn" title="导出 (Ctrl+S)">💾 导出</button>
+            </div>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main class="app-main">
+            <!-- 左侧控制面板 -->
+            <aside class="control-panel">
+                <div class="panel-section">
+                    <h3 class="panel-title">文本输入</h3>
+                    <div class="input-group">
+                        <textarea 
+                            class="input textarea" 
+                            id="textInput" 
+                            placeholder="输入要生成的艺术字..."
+                            rows="3"
+                            maxlength="100"
+                        >ArtText Studio</textarea>
+                        <div class="input-counter">
+                            <span id="charCount">15</span>/100
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 传统模式控制面板 -->
+                <div class="panel-section traditional-controls">
+                    <h3 class="panel-title">字体设置</h3>
+                    <div class="control-group">
+                        <label class="control-label">字体</label>
+                        <select class="input select" id="fontFamily">
+                            <option value="Arial">Arial</option>
+                            <option value="Times New Roman">Times New Roman</option>
+                            <option value="Georgia">Georgia</option>
+                            <option value="Verdana">Verdana</option>
+                            <option value="Helvetica">Helvetica</option>
+                            <option value="Impact">Impact</option>
+                            <option value="Courier New">Courier New</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">字号</label>
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="fontSize" min="12" max="200" value="72">
+                            <span class="slider-value" id="fontSizeValue">72px</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">文字颜色</label>
+                        <div class="color-picker">
+                            <input type="color" class="color-input" id="textColor" value="#4f46e5">
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">描边宽度</label>
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="strokeWidth" min="0" max="10" value="0">
+                            <span class="slider-value" id="strokeWidthValue">0px</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">描边颜色</label>
+                        <div class="color-picker">
+                            <input type="color" class="color-input" id="strokeColor" value="#000000">
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">阴影模糊</label>
+                        <div class="slider-container">
+                            <input type="range" class="slider" id="shadowBlur" min="0" max="20" value="0">
+                            <span class="slider-value" id="shadowBlurValue">0px</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">阴影颜色</label>
+                        <div class="color-picker">
+                            <input type="color" class="color-input" id="shadowColor" value="#000000">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ASCII模式控制面板 -->
+                <div class="panel-section ascii-controls" style="display: none;">
+                    <h3 class="panel-title">ASCII设置</h3>
+                    <div class="control-group">
+                        <label class="control-label">ASCII字体</label>
+                        <select class="input select" id="asciiFont">
+                            <option value="block">Block</option>
+                            <option value="shadow">Shadow</option>
+                            <option value="3d">3D</option>
+                            <option value="double">Double</option>
+                            <option value="slant">Slant</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">字符集密度</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="density" value="light" checked>
+                                <span>稀疏</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="density" value="medium">
+                                <span>中等</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="density" value="dense">
+                                <span>密集</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">自定义字符集</label>
+                        <input 
+                            type="text" 
+                            class="input" 
+                            id="customCharset" 
+                            placeholder="例如: .:-=+*#%@"
+                            value=" .:-=+*#%@"
+                        >
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">图片转ASCII</label>
+                        <div class="image-upload">
+                            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                            <button class="btn btn-outline" id="uploadBtn">选择图片</button>
+                            <div class="drop-zone" id="dropZone">
+                                <div class="drop-zone-content">
+                                    <div class="drop-icon">📁</div>
+                                    <p>拖拽图片到此处</p>
+                                    <p class="drop-hint">支持 JPG, PNG, GIF 格式</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 预设样式 -->
+                <div class="panel-section">
+                    <h3 class="panel-title">预设样式</h3>
+                    <div class="preset-grid" id="presetGrid">
+                        <!-- 预设样式会通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 中央画布区域 -->
+            <section class="canvas-section">
+                <div class="canvas-toolbar">
+                    <div class="toolbar-group">
+                        <button class="btn btn-icon" id="undoBtn" title="撤销 (Ctrl+Z)">↶</button>
+                        <button class="btn btn-icon" id="redoBtn" title="重做 (Ctrl+Y)">↷</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="btn btn-icon" id="zoomInBtn" title="放大">🔍+</button>
+                        <button class="btn btn-icon" id="zoomOutBtn" title="缩小">🔍-</button>
+                        <button class="btn btn-icon" id="fitBtn" title="适应画布">📐</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="btn btn-icon" id="copyBtn" title="复制 (Ctrl+C)">📋</button>
+                        <button class="btn btn-icon" id="clearBtn" title="清空">🗑️</button>
+                    </div>
+                </div>
+                
+                <div class="canvas-container" id="canvasContainer">
+                    <canvas id="mainCanvas"></canvas>
+                    <div class="canvas-overlay" id="canvasOverlay">
+                        <div class="canvas-info">
+                            <span id="canvasSize">800 × 600</span>
+                            <span id="zoomLevel">100%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 加载状态 -->
+                <div class="canvas-loading" id="canvasLoading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>正在渲染...</p>
+                </div>
+            </section>
+
+            <!-- 右侧输出面板 -->
+            <aside class="output-panel">
+                <div class="panel-section">
+                    <h3 class="panel-title">实时预览</h3>
+                    <div class="preview-container">
+                        <div class="preview-output" id="previewOutput">
+                            <!-- 预览内容会通过JavaScript更新 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ASCII代码预览 -->
+                <div class="panel-section ascii-output" style="display: none;">
+                    <h3 class="panel-title">代码预览</h3>
+                    <div class="code-container">
+                        <pre class="code-output" id="codeOutput">
+// ASCII艺术字将在此显示
+                        </pre>
+                        <button class="btn btn-sm btn-outline copy-code-btn" id="copyCodeBtn">复制代码</button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3 class="panel-title">导出选项</h3>
+                    <div class="export-options">
+                        <div class="control-group">
+                            <label class="control-label">格式</label>
+                            <select class="input select" id="exportFormat">
+                                <option value="png">PNG 图片</option>
+                                <option value="jpg">JPG 图片</option>
+                                <option value="svg">SVG 矢量图</option>
+                                <option value="text">纯文本</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label class="control-label">质量</label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="exportQuality" min="0.1" max="1" step="0.1" value="0.9">
+                                <span class="slider-value" id="exportQualityValue">90%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label class="control-label">背景</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="background" value="transparent" checked>
+                                    <span>透明</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="background" value="white">
+                                    <span>白色</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="background" value="black">
+                                    <span>黑色</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- 帮助弹窗 -->
+    <div class="modal" id="helpModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>键盘快捷键</h3>
+                <button class="modal-close" id="closeHelpModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-list">
+                    <div class="shortcut-item">
+                        <kbd>Tab</kbd>
+                        <span>切换传统/ASCII模式</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>S</kbd>
+                        <span>导出艺术字</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>Z</kbd>
+                        <span>撤销操作</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>Y</kbd>
+                        <span>重做操作</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>C</kbd>
+                        <span>复制到剪贴板</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Escape</kbd>
+                        <span>清除选择/关闭弹窗</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>F1</kbd>
+                        <span>显示帮助</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置弹窗 -->
+    <div class="modal" id="settingsModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>设置</h3>
+                <button class="modal-close" id="closeSettingsModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <h4>主题设置</h4>
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="autoTheme">
+                            <span>自动跟随系统主题</span>
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="smoothTransition" checked>
+                            <span>主题切换动画</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <h4>渲染设置</h4>
+                    <div class="control-group">
+                        <label class="control-label">画布大小</label>
+                        <select class="input select" id="canvasSize">
+                            <option value="800x600">800 × 600</option>
+                            <option value="1024x768">1024 × 768</option>
+                            <option value="1280x720">1280 × 720</option>
+                            <option value="1920x1080">1920 × 1080</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="realTimePreview" checked>
+                            <span>实时预览</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/common.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/arttext-studio.js"></script>
+</body>
+</html>

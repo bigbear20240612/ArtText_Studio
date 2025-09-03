@@ -1,0 +1,680 @@
+/* ArtText Studio 3.0 - 响应式布局系统 */
+
+/* ================================
+   容器和布局基础
+   ================================ */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.container-fluid {
+  width: 100%;
+  padding: 0 var(--spacing-md);
+}
+
+/* 主应用布局 */
+.app-container {
+  min-height: 100vh;
+  background: var(--current-background);
+  transition: background-color var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--current-background);
+  border-bottom: 1px solid var(--current-border);
+  backdrop-filter: blur(8px);
+  padding: var(--spacing-md) 0;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 80px);
+}
+
+.app-content {
+  flex: 1;
+  padding: var(--spacing-lg) 0;
+}
+
+/* ================================
+   桌面端布局 (1024px+)
+   ================================ */
+
+@media (min-width: 1024px) {
+  .desktop-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr 280px;
+    gap: var(--spacing-xl);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+    min-height: calc(100vh - 120px);
+  }
+
+  .desktop-sidebar-left {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--current-border) transparent;
+  }
+
+  .desktop-main-content {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .desktop-sidebar-right {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--current-border) transparent;
+  }
+
+  /* 自定义滚动条 */
+  .desktop-sidebar-left::-webkit-scrollbar,
+  .desktop-sidebar-right::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .desktop-sidebar-left::-webkit-scrollbar-track,
+  .desktop-sidebar-right::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .desktop-sidebar-left::-webkit-scrollbar-thumb,
+  .desktop-sidebar-right::-webkit-scrollbar-thumb {
+    background: var(--current-border);
+    border-radius: 3px;
+  }
+
+  .desktop-sidebar-left::-webkit-scrollbar-thumb:hover,
+  .desktop-sidebar-right::-webkit-scrollbar-thumb:hover {
+    background: var(--current-text-secondary);
+  }
+
+  /* 桌面端侧边栏样式 */
+  .sidebar-section {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .sidebar-section:last-child {
+    margin-bottom: 0;
+  }
+
+  /* 桌面端模式切换器 */
+  .desktop-mode-switcher {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .desktop-mode-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .desktop-mode-tab {
+    flex: none;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--current-border);
+    transition: all var(--transition-fast) ease;
+  }
+
+  .desktop-mode-tab:hover {
+    background: var(--current-surface);
+    border-color: var(--current-primary);
+    transform: translateX(4px);
+  }
+
+  .desktop-mode-tab.active {
+    background: var(--current-primary);
+    color: white;
+    border-color: var(--current-primary);
+    transform: translateX(8px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .desktop-mode-icon {
+    font-size: 20px;
+    width: 24px;
+    text-align: center;
+  }
+
+  .desktop-mode-content {
+    flex: 1;
+  }
+
+  .desktop-mode-title {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .desktop-mode-subtitle {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 2px;
+  }
+}
+
+/* ================================
+   平板端布局 (768px-1023px)
+   ================================ */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tablet-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--spacing-lg);
+    padding: 0 var(--spacing-md);
+    min-height: calc(100vh - 100px);
+  }
+
+  .tablet-sidebar {
+    position: sticky;
+    top: 90px;
+    height: fit-content;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+  }
+
+  .tablet-main-content {
+    min-height: calc(100vh - 100px);
+    padding: var(--spacing-md) 0;
+  }
+
+  /* 平板端模式切换器 */
+  .tablet-mode-switcher {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .tablet-mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .tablet-mode-tab {
+    flex: 1;
+    min-width: 120px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    text-align: center;
+  }
+
+  /* 折叠面板优化 */
+  .tablet-collapsible {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .tablet-collapsible-header {
+    padding: var(--spacing-md);
+    background: var(--current-surface);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+  }
+
+  .tablet-collapsible-content {
+    padding: var(--spacing-md);
+    border: 1px solid var(--current-border);
+    border-top: none;
+    border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+    background: var(--current-background);
+  }
+
+  .tablet-collapsible.collapsed .tablet-collapsible-content {
+    display: none;
+  }
+}
+
+/* ================================
+   移动端布局 (<768px)
+   ================================ */
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+
+  .mobile-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 0 var(--spacing-sm);
+  }
+
+  .mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--current-background);
+    border-bottom: 1px solid var(--current-border);
+    padding: var(--spacing-md) var(--spacing-sm);
+    backdrop-filter: blur(8px);
+  }
+
+  .mobile-main-content {
+    flex: 1;
+    padding: var(--spacing-md) 0;
+  }
+
+  /* 移动端模式切换器 */
+  .mobile-mode-switcher {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .mobile-mode-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--current-surface);
+    border-radius: var(--border-radius-lg);
+  }
+
+  .mobile-mode-tab {
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    text-align: left;
+    background: var(--current-background);
+    border: 1px solid var(--current-border);
+    transition: all var(--transition-fast) ease;
+    min-height: 60px;
+  }
+
+  .mobile-mode-tab:hover {
+    border-color: var(--current-primary);
+    transform: scale(1.02);
+  }
+
+  .mobile-mode-tab.active {
+    background: var(--current-primary);
+    color: white;
+    border-color: var(--current-primary);
+    box-shadow: var(--shadow-md);
+  }
+
+  .mobile-mode-icon {
+    font-size: 24px;
+    width: 32px;
+    text-align: center;
+  }
+
+  .mobile-mode-content {
+    flex: 1;
+  }
+
+  .mobile-mode-title {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+
+  .mobile-mode-subtitle {
+    font-size: 12px;
+    opacity: 0.8;
+  }
+
+  /* 移动端工具面板 */
+  .mobile-tools-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--current-background);
+    border-top: 1px solid var(--current-border);
+    padding: var(--spacing-sm);
+    transform: translateY(100%);
+    transition: transform var(--transition-medium) ease;
+    z-index: 1000;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .mobile-tools-panel.active {
+    transform: translateY(0);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .mobile-tools-handle {
+    width: 40px;
+    height: 4px;
+    background: var(--current-border);
+    border-radius: 2px;
+    margin: 0 auto var(--spacing-md);
+    cursor: pointer;
+  }
+
+  .mobile-tools-content {
+    max-height: calc(60vh - 40px);
+    overflow-y: auto;
+  }
+
+  /* 移动端按钮组 */
+  .mobile-button-group {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-md) 0;
+  }
+
+  .mobile-button-group .btn {
+    flex: 1;
+    min-height: 48px;
+    font-size: 14px;
+  }
+
+  /* 移动端输入优化 */
+  .mobile-input-section {
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: var(--current-surface);
+    border-radius: var(--border-radius-lg);
+  }
+
+  .mobile-input-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--current-text-primary);
+  }
+
+  .mobile-textarea {
+    min-height: 120px;
+    font-size: 16px; /* 防止iOS缩放 */
+  }
+
+  /* 移动端预览区域 */
+  .mobile-preview-section {
+    margin-bottom: var(--spacing-lg);
+    background: var(--current-surface);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+  }
+
+  .mobile-preview-header {
+    padding: var(--spacing-md);
+    background: var(--current-background);
+    border-bottom: 1px solid var(--current-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mobile-preview-title {
+    font-weight: 600;
+    color: var(--current-text-primary);
+  }
+
+  .mobile-preview-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+  }
+
+  .mobile-preview-content {
+    padding: var(--spacing-md);
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--current-background);
+  }
+
+  /* 移动端手势支持 */
+  .mobile-swipe-container {
+    touch-action: pan-x;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .mobile-swipe-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-swipe-content {
+    display: flex;
+    gap: var(--spacing-md);
+    min-width: max-content;
+    padding: 0 var(--spacing-sm);
+  }
+
+  .mobile-swipe-item {
+    min-width: 280px;
+    flex-shrink: 0;
+  }
+
+  /* 移动端底部导航 */
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--current-background);
+    border-top: 1px solid var(--current-border);
+    padding: var(--spacing-sm) 0;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+  }
+
+  .mobile-bottom-nav-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+    color: var(--current-text-secondary);
+    min-width: 60px;
+  }
+
+  .mobile-nav-item:hover,
+  .mobile-nav-item.active {
+    color: var(--current-primary);
+    background: rgba(99, 102, 241, 0.1);
+  }
+
+  .mobile-nav-icon {
+    font-size: 20px;
+  }
+
+  .mobile-nav-label {
+    font-size: 10px;
+    font-weight: 500;
+  }
+}
+
+/* ================================
+   特殊屏幕尺寸适配
+   ================================ */
+
+/* 大屏桌面端 (1440px+) */
+@media (min-width: 1440px) {
+  .desktop-layout {
+    grid-template-columns: 360px 1fr 320px;
+    gap: var(--spacing-2xl);
+    max-width: 1600px;
+  }
+
+  .desktop-sidebar-left,
+  .desktop-sidebar-right {
+    max-height: calc(100vh - 100px);
+  }
+}
+
+/* 小屏手机 (320px-575px) */
+@media (max-width: 575px) {
+  .container {
+    padding: 0 var(--spacing-xs);
+  }
+
+  .mobile-layout {
+    padding: 0 var(--spacing-xs);
+  }
+
+  .mobile-mode-tab {
+    padding: var(--spacing-sm);
+    min-height: 56px;
+  }
+
+  .mobile-mode-icon {
+    font-size: 20px;
+    width: 24px;
+  }
+
+  .mobile-mode-title {
+    font-size: 14px;
+  }
+
+  .mobile-preview-content {
+    min-height: 160px;
+  }
+
+  .mobile-swipe-item {
+    min-width: 260px;
+  }
+}
+
+/* ================================
+   打印样式
+   ================================ */
+
+@media print {
+  .app-header,
+  .mobile-tools-panel,
+  .mobile-bottom-nav,
+  .desktop-sidebar-left,
+  .desktop-sidebar-right {
+    display: none !important;
+  }
+
+  .desktop-layout {
+    display: block !important;
+  }
+
+  .desktop-main-content {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .card,
+  .panel {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}
+
+/* ================================
+   可访问性增强
+   ================================ */
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+  .card,
+  .panel {
+    border-width: 2px !important;
+  }
+
+  .btn {
+    border: 2px solid currentColor !important;
+  }
+
+  .mode-tab.active {
+    border: 3px solid white !important;
+  }
+}
+
+/* 暗色主题偏好 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --current-background: #1a1a1a;
+    --current-surface: #2a2a2a;
+    --current-text-primary: #ffffff;
+    --current-text-secondary: #b0b0b0;
+    --current-border: #404040;
+  }
+}
+
+/* ================================
+   横屏和竖屏适配
+   ================================ */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .mobile-layout {
+    min-height: 100vh;
+  }
+
+  .mobile-preview-content {
+    min-height: 120px;
+  }
+
+  .mobile-tools-panel {
+    max-height: 40vh;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 767px) {
+  .mobile-preview-content {
+    min-height: 240px;
+  }
+
+  .mobile-tools-panel {
+    max-height: 70vh;
+  }
+}

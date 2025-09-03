@@ -1,0 +1,328 @@
+/**
+ * ArtText Studio 3.0 - 组件样式库
+ * 通用组件和交互元素的样式定义
+ */
+
+/* ==========================
+   模态对话框组件
+========================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-normal);
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--current-background);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow: hidden;
+    transform: scale(0.9) translateY(20px);
+    transition: all var(--transition-normal);
+}
+
+.modal.active .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--current-border);
+    background: var(--current-surface);
+}
+
+.modal-header h3 {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--current-text-primary);
+    margin: 0;
+}
+
+.modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: var(--current-text-secondary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-xl);
+    transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+    background: var(--current-surface);
+    color: var(--current-text-primary);
+}
+
+.modal-body {
+    padding: var(--space-6);
+    overflow-y: auto;
+    max-height: 60vh;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border-top: 1px solid var(--current-border);
+    background: var(--current-surface);
+}
+
+/* ==========================
+   通知系统
+========================== */
+#notification-container {
+    position: fixed;
+    top: var(--space-6);
+    right: var(--space-6);
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.notification {
+    background: var(--current-background);
+    color: var(--current-text-primary);
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border-left: 4px solid var(--current-primary);
+    transform: translateX(100%);
+    transition: all var(--transition-normal);
+    max-width: 400px;
+    position: relative;
+    overflow: hidden;
+}
+
+.notification::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--current-primary), var(--current-accent));
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    border-left-color: #10B981;
+}
+
+.notification.error {
+    border-left-color: #EF4444;
+}
+
+.notification.warning {
+    border-left-color: #F59E0B;
+}
+
+.notification.info {
+    border-left-color: var(--current-primary);
+}
+
+/* ==========================
+   样式选择器网格
+========================== */
+.style-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--space-3);
+}
+
+.style-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-4);
+    border: 1px solid var(--current-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background: var(--current-surface);
+    text-align: center;
+}
+
+.style-option:hover {
+    border-color: var(--current-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.style-option.active {
+    border-color: var(--current-primary);
+    background: var(--current-primary)1a;
+    box-shadow: 0 0 0 2px var(--current-primary)33;
+}
+
+.style-icon {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-2);
+    color: var(--current-primary);
+}
+
+.style-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--current-text-primary);
+    margin-bottom: var(--space-1);
+}
+
+/* ==========================
+   字体选择器网格
+========================== */
+.font-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--space-3);
+}
+
+.font-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-4);
+    border: 1px solid var(--current-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background: var(--current-surface);
+    text-align: center;
+}
+
+.font-option:hover {
+    border-color: var(--current-primary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.font-option.active {
+    border-color: var(--current-primary);
+    background: var(--current-primary)1a;
+    box-shadow: 0 0 0 2px var(--current-primary)33;
+}
+
+.font-preview {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-2);
+    color: var(--current-text-primary);
+    font-weight: bold;
+}
+
+.font-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--current-text-primary);
+    margin-bottom: var(--space-1);
+}
+
+/* ==========================
+   进度条组件
+========================== */
+.progress-container {
+    margin: var(--space-4) 0;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+}
+
+.progress-title {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--current-text-primary);
+}
+
+.progress-percentage {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--current-primary);
+    font-family: var(--font-mono);
+}
+
+.progress-bar-container {
+    background: var(--current-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: 8px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--current-primary), var(--current-accent));
+    transition: width var(--transition-normal);
+    border-radius: var(--radius-lg);
+}
+
+/* ==========================
+   动作按钮组
+========================== */
+.action-buttons {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+    min-width: 120px;
+}
+
+/* ==========================
+   响应式组件
+========================== */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        margin: var(--space-4);
+    }
+    
+    .style-grid,
+    .font-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: var(--space-2);
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-buttons .btn {
+        min-width: auto;
+        width: 100%;
+    }
+}
